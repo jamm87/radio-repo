@@ -65,7 +65,7 @@ Ver `site/README.md` para el detalle de despliegue y sincronización con Notion.
 ### 2. Datos (`data/`)
 
 - **`frecuencias_consolidado.json`** — Todas las frecuencias recopiladas de las cuatro fuentes documentales (escáner Madrid, plan de bandas LaRadioCB, listado general, y el dataset curado del proyecto), cada una con su clasificación de **publicabilidad** (SI / DUDOSO / NO) y motivo.
-- **`repetidores_balizas_ure.json`** — Listado nacional de la URE: 285 repetidores y balizas (28/50/144/432/1200 MHz + ATV) con callsign, frecuencia, shift, modo, canal, subtono CTCSS, locator, altitud y titular.
+- **`repetidores_balizas_ure.json`** — Listado nacional de la URE: 285 repetidores y balizas (28/50/144/432/1200 MHz + ATV) con callsign, frecuencia, shift, modo, canal, subtono CTCSS, locator, localidad y provincia (deducidas del locator), altitud y titular.
 
 ### 3. Documentos (`docs/`)
 
