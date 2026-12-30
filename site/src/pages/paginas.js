@@ -203,9 +203,15 @@ ${card({
   </div>
   <p class="visually-hidden js-count-live" role="status" aria-live="polite"></p>
 
-  <div class="js-map" id="map" aria-hidden="true"></div>
+  <div class="js-map" id="map" aria-hidden="true">
+    <div class="map-notice js-map-notice">
+      <p>Los puntos se dibujan sin salir de este sitio. El mapa de fondo se descarga de los servidores de CARTO, que verán tu dirección IP y la zona que consultes.</p>
+      <button class="chip js-map-tiles" type="button">Cargar mapa de fondo</button>
+    </div>
+    <div class="map-canvas js-map-canvas" tabindex="-1"></div>
+  </div>
 
-  <div class="datatable-wrap">
+  <div class="datatable-wrap" tabindex="-1">
     <table class="datatable">
       <thead>
         <tr>
@@ -217,6 +223,17 @@ ${card({
     </table>
   </div>
 
+  <nav class="explorer-pager chips js-pager" aria-label="Paginación" hidden>
+    <button class="chip" type="button" data-page="first">« Primera</button>
+    <button class="chip" type="button" data-page="prev">‹ Anterior</button>
+    <span class="js-pager-info"></span>
+    <button class="chip" type="button" data-page="next">Siguiente ›</button>
+    <button class="chip" type="button" data-page="last">Última »</button>
+  </nav>
+  <div class="explorer-keys mono-dim">
+    <span>Atajos: <kbd>/</kbd> buscar · <kbd>Esc</kbd> borrar la búsqueda · <kbd>↑</kbd> <kbd>↓</kbd> moverse entre filas · <kbd>Espacio</kbd> marcar</span>
+    <button class="chip js-slash" type="button" aria-pressed="true">Atajo /</button>
+  </div>
   <p class="mono-dim" style="margin-top:calc(var(--theme-line-height-base) * 0.5rem)">${footerNote}</p>
   ${chirpBlock}
 </section>`;
@@ -414,7 +431,7 @@ ${accordion({
   <li>Curso HAREC: adaptado de <a href="https://eaharec.com" target="_blank" rel="noopener noreferrer">eaharec.com</a>, licencia MIT.</li>
   <li>Sistema de componentes: <a href="https://github.com/internet-development/www-sacred" target="_blank" rel="noopener noreferrer">SRCL</a>, licencia MIT.</li>
   <li>Datos: fuentes públicas citadas en cada conjunto (AIP de ENAIRE, CNAF, URE, plan de bandas IARU).</li>
-  <li>Mapa: tiles de CARTO sobre datos de OpenStreetMap; biblioteca Leaflet.</li>
+  <li>Mapa: biblioteca <a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a> (BSD-2-Clause), servida desde este sitio. El mapa de fondo, de CARTO sobre datos de OpenStreetMap, solo se descarga si lo pides.</li>
 </ul>
 
 <h2 class="md-h2">Registro de cambios</h2>

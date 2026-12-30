@@ -747,15 +747,19 @@ html:has(.explorer-bar) { scroll-padding-top: calc(var(--masthead-h) + var(--bar
 .pill--off { background: var(--theme-border); color: var(--theme-text-subdued); }
 
 #map {
+  /* Las capas de Leaflet usan z-index 400+: sin esto tapan la barra fija. */
+  position: relative;
+  z-index: 0;
   display: none;
-  width: 100%;
-  height: calc(var(--theme-line-height-base) * 24rem);
-  max-height: 70vh;
   box-shadow: inset 0 0 0 1px var(--theme-border);
   background: var(--theme-background-input);
 }
 
 #map.open { display: block; }
+.map-canvas { width: 100%; height: calc(var(--theme-line-height-base) * 24rem); max-height: 60vh; }
+.map-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 1ch 2ch; padding: calc(var(--theme-line-height-base) * 0.5rem) 1ch; }
+.map-notice[hidden] { display: none; }
+.map-notice p { margin: 0; flex: 1 1 40ch; }
 .leaflet-container { font-family: var(--font-family-mono) !important; font-size: 13px !important; }
 
 .csv-preview {
@@ -770,6 +774,15 @@ html:has(.explorer-bar) { scroll-padding-top: calc(var(--masthead-h) + var(--bar
 }
 
 .csv-preview.show { display: block; }
+
+.explorer-pager { justify-content: center; margin-top: calc(var(--theme-line-height-base) * 0.5rem); }
+.explorer-pager[hidden] { display: none; }
+.explorer-pager .chip[aria-disabled="true"] { color: var(--theme-text-subdued); cursor: default; }
+.explorer-keys { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1ch; margin-top: calc(var(--theme-line-height-base) * 0.5rem); }
+.explorer-keys kbd { font: inherit; padding: 0 0.5ch; box-shadow: inset 0 0 0 1px var(--theme-border); color: var(--theme-text); }
+/* Sin teclado fisico los atajos solo ocupan sitio. */
+@media (hover: none) and (pointer: coarse) { .explorer-keys { display: none; } }
+.datatable tbody tr:focus-within { background: var(--theme-focused-foreground-subdued); }
 
 .loading { color: var(--theme-text-subdued); }
 

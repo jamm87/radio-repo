@@ -43,6 +43,7 @@
   // Ordenar por MHz ascendente enterraba lo que casi todo el mundo busca
   // (VHF/UHF de radioaficion, banda aerea) bajo 150 entradas de LF/VLF.
   var REL = "__rel";
+  var PAGE_SIZE = 100;
 
   function buildSuggestions(items, config) {
     var suggestions = [];
@@ -118,7 +119,7 @@
     if (!select) return;
     var options = ['<option value="">' + esc(label) + "</option>"];
     values.forEach(function (value) {
-      options.push("<option>" + esc(value) + "</option>");
+      options.push('<option value="' + esc(value) + '">' + esc(value) + "</option>");
     });
     select.innerHTML = options.join("");
   }
@@ -220,21 +221,27 @@
     leafletPromise = new Promise(function (resolve, reject) {
       var css = document.createElement("link");
       css.rel = "stylesheet";
-      css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      css.href = "../assets/vendor/leaflet/leaflet.css";
       document.head.appendChild(css);
       var script = document.createElement("script");
-      script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+      script.src = "../assets/vendor/leaflet/leaflet.js";
       script.onload = function () {
         resolve(window.L);
       };
-      script.onerror = reject;
+      script.onerror = function (error) {
+        leafletPromise = null; // permite reintentar
+        reject(error);
+      };
       document.head.appendChild(script);
     });
     return leafletPromise;
   }
 
   function createMap(container) {
-    var state = { map: null, layer: null, tiles: null };
+    var state = { map: null, layer: null, tiles: null, consent: false };
+    try {
+      state.consent = sessionStorage.getItem("radio-tiles") === "1";
+    } catch (e) {}
 
     function tileUrl() {
       var theme = RADIO.currentTheme ? RADIO.currentTheme() : "dark";
@@ -243,7 +250,7 @@
     }
 
     function setTiles() {
-      if (!state.map) return;
+      if (!state.map || !state.consent) return;
       if (state.tiles) state.map.removeLayer(state.tiles);
       state.tiles = window.L.tileLayer(tileUrl(), {
         attribution: '&copy; OpenStreetMap, &copy; CARTO',
@@ -254,6 +261,17 @@
     document.addEventListener("radio:theme", setTiles);
 
     return {
+      hasTiles: function () {
+        return state.consent;
+      },
+      // Las teselas son lo unico que sale a un tercero: solo tras pedirlo.
+      enableTiles: function () {
+        state.consent = true;
+        try {
+          sessionStorage.setItem("radio-tiles", "1");
+        } catch (e) {}
+        setTiles();
+      },
       ensure: function () {
         return loadLeaflet().then(function () {
           if (!state.map) {
@@ -313,6 +331,7 @@
       suggestionShown: [],
       suggestionFocused: -1,
       notes: false,
+      page: 1,
     };
 
     var narrow = window.matchMedia("(max-width: 63.9375rem)");
@@ -369,12 +388,7 @@
 
     // Al cambiar un filtro a mitad de tabla, volver al principio de la lista:
     // si no, se ve un tramo arbitrario de unos resultados distintos.
-    var lastSignature = null;
     function scrollToResults() {
-      var signature = JSON.stringify([state.filters, state.onlyVerified, state.onlySelected]);
-      var changed = lastSignature !== null && signature !== lastSignature;
-      lastSignature = signature;
-      if (!changed) return;
       var bar = $(".explorer-bar");
       var gap = $(".datatable-wrap").getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
       if (gap < 0) window.scrollBy({ top: gap, behavior: "instant" });
@@ -449,7 +463,7 @@
       watchLayout();
     }
 
-    var mapApi = createMap($(".js-map"));
+    var mapApi = createMap($(".js-map-canvas"));
     var searchEl = $(".js-search");
     var suggestionsEl = $(".js-suggestions");
     var statusEl = $(".js-status");
@@ -461,15 +475,23 @@
       return config.key(item);
     }
 
-    function matches(item) {
+    var haystacks = new Map();
+    function haystack(item) {
+      var text = haystacks.get(item);
+      if (text === undefined) haystacks.set(item, (text = norm(config.haystack(item))));
+      return text;
+    }
+
+    // `skip` deja fuera un selector: asi se cuenta cuanto daria cada opcion suya.
+    function matches(item, skip) {
       var query = state.filters.q;
       if (query) {
-        if (norm(config.haystack(item)).indexOf(query) === -1) return false;
+        if (haystack(item).indexOf(query) === -1) return false;
       }
       for (var i = 0; i < config.selects.length; i++) {
         var select = config.selects[i];
         var value = state.filters[select.field];
-        if (value && String(item[select.field] || "") !== value) return false;
+        if (select.field !== skip && value && String(item[select.field] || "") !== value) return false;
       }
       if (state.onlyVerified && !config.isVerified(item)) return false;
       if (state.onlySelected && !state.selected.has(key(item))) return false;
@@ -495,17 +517,98 @@
       });
     }
 
-    function render() {
-      state.filtered = applySort(state.items.filter(matches));
+    function updateOptionCounts() {
+      config.selects.forEach(function (select) {
+        var el = $('[data-field="' + select.field + '"]');
+        if (!el) return;
+        var counts = {};
+        state.items.forEach(function (item) {
+          if (!matches(item, select.field)) return;
+          var value = String(item[select.field] || "");
+          counts[value] = (counts[value] || 0) + 1;
+        });
+        Array.prototype.forEach.call(el.options, function (option) {
+          if (!option.value) return;
+          var total = counts[option.value] || 0;
+          option.textContent = option.value + " (" + total + ")";
+          option.disabled = !total && option.value !== state.filters[select.field];
+        });
+      });
+    }
+
+    // Cambiar lo que se busca o el orden devuelve a la primera pagina.
+    var lastSignature = null;
+    function detectChange() {
+      var signature = JSON.stringify([
+        state.filters.q || "",
+        config.selects.map(function (select) { return state.filters[select.field] || ""; }),
+        state.onlyVerified, state.onlySelected, state.sort,
+      ]);
+      var changed = lastSignature !== null && signature !== lastSignature;
+      lastSignature = signature;
+      return changed;
+    }
+
+    function pageCount() {
+      return Math.max(1, Math.ceil(state.filtered.length / PAGE_SIZE));
+    }
+
+    function updatePager() {
+      var pager = $(".js-pager");
+      if (!pager) return;
+      var total = state.filtered.length;
+      var pages = pageCount();
+      pager.hidden = pages < 2;
+      var first = (state.page - 1) * PAGE_SIZE + 1;
+      $(".js-pager-info").textContent = "Página " + state.page + " de " + pages + " · " +
+        first + "–" + Math.min(total, state.page * PAGE_SIZE) + " de " + total;
+      pager.querySelectorAll("[data-page]").forEach(function (button) {
+        var back = button.dataset.page === "first" || button.dataset.page === "prev";
+        // aria-disabled y no disabled: el boton conserva el foco al llegar al extremo.
+        button.setAttribute("aria-disabled", String(back ? state.page === 1 : state.page === pages));
+      });
+    }
+
+    function drawMap() {
+      mapApi.draw(
+        state.filtered
+          .filter(function (item) {
+            return item.lat != null;
+          })
+          .map(config.toPoint)
+      );
+    }
+
+    function goToPage(target) {
+      var pages = pageCount();
+      var next = Math.min(pages, Math.max(1, target));
+      if (next === state.page) return;
+      state.page = next;
+      render("push");
+      var wrap = $(".datatable-wrap");
+      var gap = wrap.getBoundingClientRect().top - $(".explorer-bar").getBoundingClientRect().bottom;
+      window.scrollBy({ top: gap, behavior: "instant" });
+      wrap.focus({ preventScroll: true });
+      var live = $(".js-count-live");
+      if (live) live.textContent = "Página " + next + " de " + pages;
+    }
+
+    // `history`: "push" al paginar, "pop" al volver atras, nada en el resto.
+    function render(history) {
+      var changed = detectChange();
+      if (changed && history !== "pop") state.page = 1;
+      state.filtered = applySort(state.items.filter(function (item) { return matches(item); }));
       var columns = visibleColumns();
+      state.page = Math.min(Math.max(1, state.page), pageCount());
 
       if (!state.filtered.length) {
         bodyEl.innerHTML =
           '<tr><td colspan="' + (columns.length + 1) + '">' + emptyStateHtml() + "</td></tr>";
       } else {
-        var html = new Array(state.filtered.length);
-        for (var i = 0; i < state.filtered.length; i++) {
-          var item = state.filtered[i];
+        var rows = state.filtered.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
+        var html = new Array(rows.length);
+        for (var i = 0; i < rows.length; i++) {
+          var item = rows[i];
           var itemKey = key(item);
           var cells = ['<td><label class="sacred-checkbox"><input type="checkbox" class="js-row" data-key="' +
             esc(itemKey) + '"' + (state.selected.has(itemKey) ? " checked" : "") +
@@ -520,13 +623,16 @@
       }
 
       if (countEl) countEl.textContent = String(state.filtered.length);
-      announceCount(state.filtered.length);
+      if (history !== "push") announceCount(state.filtered.length);
       updateSelectionInfo();
       updateFilterChips();
       syncSortIndicators();
       updateFilterCount();
-      scrollToResults();
-      syncUrl();
+      updateOptionCounts();
+      updatePager();
+      if (changed && history !== "pop") scrollToResults();
+      if (changed && $(".js-map").classList.contains("open")) drawMap();
+      if (history !== "pop") syncUrl(history === "push");
     }
 
     /*
@@ -637,7 +743,7 @@
         el.value = "";
       });
       root.querySelectorAll('[aria-pressed="true"]').forEach(function (el) {
-        if (el.classList.contains("tint-swatch") || el.classList.contains("js-notes")) return;
+        if (el.classList.contains("tint-swatch") || el.classList.contains("js-notes") || el.classList.contains("js-slash") || el.classList.contains("js-map-toggle")) return;
         el.setAttribute("aria-pressed", "false");
       });
       render();
@@ -698,7 +804,7 @@
       });
     }
 
-    function syncUrl() {
+    function syncUrl(push) {
       if (!window.history || !window.history.replaceState) return;
       var params = new URLSearchParams();
       if (state.filters.q) params.set("q", state.filters.q);
@@ -706,21 +812,89 @@
         if (state.filters[select.field]) params.set(select.field, state.filters[select.field]);
       });
       if (state.onlyVerified) params.set("v", "1");
+      if (state.sort.key !== REL) params.set("o", (state.sort.dir === 1 ? "" : "-") + state.sort.key);
+      if (state.page > 1) params.set("p", String(state.page));
       var query = params.toString();
-      window.history.replaceState(null, "", query ? "?" + query : window.location.pathname);
+      window.history[push ? "pushState" : "replaceState"](null, "", query ? "?" + query : window.location.pathname);
     }
 
     function readUrl() {
       var params = new URLSearchParams(window.location.search);
-      if (params.get("q")) {
-        state.filters.q = norm(params.get("q"));
-        if (searchEl) searchEl.value = params.get("q");
-      }
+      state.filters = {};
+      if (params.get("q")) state.filters.q = norm(params.get("q"));
+      if (searchEl) searchEl.value = params.get("q") || "";
       config.selects.forEach(function (select) {
         var value = params.get(select.field);
         if (value) state.filters[select.field] = value;
       });
       state.onlyVerified = params.get("v") === "1";
+      var order = params.get("o") || "";
+      var field = order.replace(/^-/, "");
+      var known = config.columns.some(function (column) { return column.field === field; });
+      state.sort = known ? { key: field, dir: order.charAt(0) === "-" ? -1 : 1 } : { key: REL, dir: 1 };
+      state.page = parseInt(params.get("p"), 10) || 1;
+    }
+
+    // Atras y adelante: la URL manda y los controles se ponen al dia.
+    function onPopState() {
+      readUrl();
+      hideSuggestions();
+      config.selects.forEach(function (select) {
+        var el = $('[data-field="' + select.field + '"]');
+        if (el) el.value = state.filters[select.field] || "";
+      });
+      var verified = $(".js-verified");
+      if (verified) verified.setAttribute("aria-pressed", String(state.onlyVerified));
+      applyColumns();
+      render("pop");
+    }
+
+    var SHORTCUT_KEY = "radio-shortcut-slash";
+
+    function bindShortcuts() {
+      var toggle = $(".js-slash");
+      var enabled = readStore(SHORTCUT_KEY) !== false;
+      var paint = function () {
+        if (toggle) toggle.setAttribute("aria-pressed", String(enabled));
+      };
+      paint();
+      if (toggle) {
+        // WCAG 2.1.4: un atajo de un solo caracter tiene que poder apagarse.
+        toggle.addEventListener("click", function () {
+          enabled = !enabled;
+          writeStore(SHORTCUT_KEY, enabled);
+          paint();
+        });
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+        var target = event.target;
+        var typing = target.isContentEditable || target.tagName === "TEXTAREA" || target.tagName === "SELECT" ||
+          (target.tagName === "INPUT" && target.type !== "checkbox");
+
+        if (event.key === "/" && enabled && !typing) {
+          event.preventDefault();
+          searchEl.focus();
+          searchEl.select();
+        } else if (event.key === "Escape" && (target === searchEl || !typing)) {
+          // La lista de sugerencias se cierra antes (su manejador hace preventDefault).
+          if (searchEl.value) {
+            searchEl.value = "";
+            state.filters.q = "";
+            hideSuggestions();
+            render();
+          } else if (target === searchEl) {
+            searchEl.blur();
+          }
+        } else if ((event.key === "ArrowDown" || event.key === "ArrowUp") && target.classList.contains("js-row")) {
+          var boxes = Array.prototype.slice.call(bodyEl.querySelectorAll(".js-row"));
+          var next = boxes[boxes.indexOf(target) + (event.key === "ArrowDown" ? 1 : -1)];
+          event.preventDefault();
+          if (next) next.focus();
+        }
+        // Espacio marca la fila enfocada: es el comportamiento nativo de la casilla.
+      });
     }
 
     function selectionRows() {
@@ -856,7 +1030,7 @@
             var chosen = state.suggestionShown[state.suggestionFocused];
             if (chosen) selectSuggestion(chosen);
             else hideSuggestions();
-          } else if (event.key === "Escape") {
+          } else if (event.key === "Escape" && suggestionsOpen()) {
             event.preventDefault();
             hideSuggestions();
           }
@@ -975,6 +1149,28 @@
         });
       }
 
+      var tilesButton = $(".js-map-tiles");
+      if (tilesButton) {
+        tilesButton.addEventListener("click", function () {
+          mapApi.enableTiles();
+          $(".js-map-notice").hidden = true;
+          $(".js-map-canvas").focus();
+        });
+      }
+
+      var pager = $(".js-pager");
+      if (pager) {
+        pager.addEventListener("click", function (event) {
+          var button = event.target.closest("[data-page]");
+          if (!button || button.getAttribute("aria-disabled") === "true") return;
+          var to = { first: 1, prev: state.page - 1, next: state.page + 1, last: pageCount() };
+          goToPage(to[button.dataset.page]);
+        });
+      }
+
+      window.addEventListener("popstate", onPopState);
+      bindShortcuts();
+
       var mapButton = $(".js-map-toggle");
       if (mapButton) {
         mapButton.addEventListener("click", function () {
@@ -984,26 +1180,26 @@
           container.setAttribute("aria-hidden", String(!open));
           if (!open) return;
           container.scrollIntoView({ block: "start" });
-          container.innerHTML = '<div class="map-loading" role="status">Cargando mapa…</div>';
-          mapApi
-            .ensure()
-            .then(function () {
-              container.innerHTML = "";
-              mapApi.draw(
-                state.filtered
-                  .filter(function (item) {
-                    return item.lat != null;
-                  })
-                  .map(config.toPoint)
-              );
-            })
-            .catch(function () {
-              // Leaflet se carga desde CDN; sin red el mapa no puede montarse.
-              container.innerHTML =
-                '<div class="empty-state">No se ha podido cargar la biblioteca del mapa (Leaflet se descarga de unpkg.com). Comprueba la conexión y vuelve a intentarlo.</div>';
-            });
+          openMap(container);
         });
       }
+    }
+
+    function openMap(container) {
+      var canvas = $(".js-map-canvas");
+      var notice = $(".js-map-notice");
+      notice.hidden = mapApi.hasTiles();
+      canvas.setAttribute("data-state", "cargando");
+      mapApi
+        .ensure()
+        .then(function () {
+          canvas.setAttribute("data-state", "listo");
+          drawMap();
+        })
+        .catch(function () {
+          canvas.setAttribute("data-state", "error");
+          canvas.innerHTML = '<div class="empty-state">No se ha podido cargar la biblioteca del mapa. Recarga la página para volver a intentarlo.</div>';
+        });
     }
 
     if (statusEl) statusEl.textContent = "Cargando datos…";

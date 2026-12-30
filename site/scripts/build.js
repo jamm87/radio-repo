@@ -223,6 +223,7 @@ for (const file of ["favicon.svg", "CNAME"]) {
   const source = join(siteRoot, "public", file);
   if (existsSync(source)) cpSync(source, join(dist, file));
 }
+cpSync(join(siteRoot, "public", "vendor"), join(dist, "assets", "vendor"), { recursive: true });
 write(".nojekyll", "");
 
 // Datos que consume el cliente.

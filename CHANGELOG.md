@@ -1,12 +1,16 @@
 # Registro de cambios
 
-## v3.1 — Usabilidad y accesibilidad (fases A y B de la revisión UX/UI)
+## v3.1 — Usabilidad y accesibilidad (fases A, B y C de la revisión UX/UI)
 
 - **Frecuencias y Repetidores a pantalla completa**: sin barra lateral ni entradilla; el índice del sitio queda plegado bajo la cabecera.
 - **Barra de mandos fija** con buscador, filtros, contador y la cabecera de la tabla debajo. En móvil los filtros se pliegan tras un botón.
 - **Cinco columnas por defecto** (tres o cuatro en móvil) y selector de columnas que recuerda la elección.
 - **Filas de altura uniforme**; las notas se muestran en una segunda línea con el botón «Notas».
 - Orden por relevancia, orden y sugerencias manejables con teclado, estado vacío que dice qué filtro quitar, anuncios para lector de pantalla y objetivos de 24 px.
+- **Paginación de 100 en 100**, con la página y el orden en la URL; Atrás y Adelante funcionan.
+- **Recuento de resultados en cada opción de filtro**; las que no darían nada se desactivan.
+- **Atajos**: `/` buscar (se puede desactivar), `Esc` borrar la búsqueda, `↑` `↓` moverse entre filas y `Espacio` marcar.
+- **Mapa sin terceros por defecto**: Leaflet se sirve desde el sitio y el mapa de fondo de CARTO solo se descarga si se pide. El mapa sigue ahora a los filtros.
 - Corregidos el desplazamiento lateral en móvil (portada, índice del curso y cabecera) y el botón de tema que quedaba fuera de la vista.
 
 ## v3.0 — Web única con todo el proyecto
