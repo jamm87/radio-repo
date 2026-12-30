@@ -101,9 +101,9 @@ function railGroup(group, { prefix, path }) {
   por CSS y se ve siempre; en movil app.js lo cierra al cargar para que no
   empuje al contenido. Sin JavaScript queda abierto, que es el fallo seguro.
 */
-function rail({ prefix, path, nav }) {
+function rail({ prefix, path, nav, collapsed }) {
   return `<aside class="shell__rail" aria-label="Índice del sitio">
-  <details class="rail-details" id="railIndex" open>
+  <details class="rail-details" id="railIndex"${collapsed ? "" : " open"}>
     <summary class="rail-details__summary">Índice del sitio</summary>
     <div class="rail-sticky">${nav.map((group) => railGroup(group, { prefix, path })).join("")}</div>
   </details>
@@ -168,6 +168,9 @@ export function renderPage({
   head = "",
   scripts = "",
   wide = false,
+  // Pagina de aplicacion (exploradores de datos): sin barra lateral ni
+  // entradilla, la tabla usa todo el ancho y el indice queda plegado.
+  app = false,
 }) {
   const prefix = prefixFor(path);
   const pageTitle = title === SITE.title ? `${SITE.title} — ${SITE.name}` : `${title} — ${SITE.name}`;
@@ -195,8 +198,8 @@ ${head}
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 ${masthead({ prefix, path, topNav })}
-<div class="shell${hasToc(toc) ? "" : " shell--no-toc"}">
-  ${rail({ prefix, path, nav })}
+<div class="shell${hasToc(toc) ? "" : " shell--no-toc"}${app ? " shell--app" : ""}">
+  ${rail({ prefix, path, nav, collapsed: app })}
   <main class="shell__main" id="contenido">
     <div class="page-head">
       ${trailHtml}

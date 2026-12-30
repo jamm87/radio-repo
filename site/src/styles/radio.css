@@ -88,6 +88,9 @@ img, svg { max-width: 100%; }
   dentro de si mismo y el documento no se mueve.
 */
 .masthead__tools {
+  /* Contiene el texto oculto del boton de tema: sin esto se escapaba del
+     recorte y dejaba desplazar toda la pagina hacia un lado. */
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0;
@@ -99,7 +102,6 @@ img, svg { max-width: 100%; }
 }
 
 .masthead__tools::-webkit-scrollbar { display: none; }
-.tint-swatches { flex-shrink: 0; }
 
 .toolbtn {
   font-family: var(--font-family-mono);
@@ -120,7 +122,11 @@ img, svg { max-width: 100%; }
 .toolbtn:hover, .toolbtn:focus { background: var(--theme-focused-foreground); }
 .toolbtn:focus-visible { outline: 2px solid var(--theme-text); outline-offset: -2px; }
 
-.tint-swatches { display: inline-flex; align-items: center; }
+.tint-swatches { display: flex; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.tint-swatch, .masthead__tools .toolbtn { flex-shrink: 0; }
+@media (min-width: 64rem) {
+  .masthead .masthead__tools { flex-shrink: 0; }
+}
 
 .tint-swatch {
   width: var(--control-min);
@@ -365,7 +371,7 @@ img, svg { max-width: 100%; }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(38ch, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(38ch, 100%), 1fr));
   gap: calc(var(--theme-line-height-base) * 1rem) 2ch;
   align-items: start;
 }
@@ -394,41 +400,101 @@ img, svg { max-width: 100%; }
 .index-row__t { min-width: 10%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .index-row__dots { flex: 1; border-bottom: 1px dotted var(--theme-border); min-width: 2ch; }
 .index-row__meta { flex-shrink: 0; color: var(--theme-text-subdued); }
+/* En estrecho el dato secundario baja a otra linea en vez de ensanchar la pagina. */
+@media (max-width: 40rem) {
+  .index-row { flex-wrap: wrap; }
+  .index-row__dots { display: none; }
+  .index-row__t { flex: 1 1 0; white-space: normal; }
+  .index-row__meta { flex: 1 1 100%; padding-left: 5ch; }
+}
 
 /* --------------------------------------------------------- explorador */
 
-.toolbar {
+/* Paginas de aplicacion: ancho completo y el indice plegado arriba. */
+.shell.shell--app,
+.shell.shell--app:not(.shell--no-toc) { grid-template-columns: minmax(0, 1fr); max-width: none; align-content: start; }
+.shell--app .shell__toc { display: none; }
+.shell--app .rail-details__summary { display: list-item; min-height: var(--control-min); margin: 0; }
+.shell--app .rail-sticky {
+  position: static;
+  max-height: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(26ch, 1fr));
-  gap: calc(var(--theme-line-height-base) * 0.5rem) 1ch;
+  grid-template-columns: repeat(auto-fit, minmax(30ch, 1fr));
+  gap: 0 2ch;
+  padding-top: calc(var(--theme-line-height-base) * 0.5rem);
+}
+.shell--app .page-head { padding: calc(var(--theme-line-height-base) * 0.25rem) 0; }
+
+/* -------------------------------------------------- barra de mandos fija */
+
+.explorer-bar {
+  position: sticky;
+  top: var(--masthead-h);
+  z-index: calc(var(--z-index-page-dropdown-menus) - 1);
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: calc(var(--theme-line-height-base) * 0.25rem) 1ch;
+  padding: calc(var(--theme-line-height-base) * 0.25rem) 0;
+  background: var(--theme-background);
 }
 
-.toolbar__wide { grid-column: 1 / -1; }
-
-.filters-group {
-  display: contents;
+.explorer-bar__search { flex: 2 1 30ch; }
+.explorer-bar__panel { display: contents; }
+.explorer-bar__panel .sacred-select { flex: 1 1 20ch; width: auto; min-width: 0; }
+.explorer-bar__chips { flex: 1 1 100%; }
+.explorer-bar .explorer-bar__toggle { display: none; }
+.explorer-bar__status {
+  flex: 1 1 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2ch;
+  min-height: var(--control-min);
 }
 
-.filter-label {
-  grid-column: 1 / -1;
-  font-size: 0.85em;
-  color: var(--theme-text-subdued);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-top: calc(var(--theme-line-height-base) * 0.25rem);
+.columns { position: relative; }
+.columns > summary { list-style: none; }
+.columns > summary::-webkit-details-marker { display: none; }
+.columns > summary::after { content: " ▾"; }
+.columns__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin: 0;
+  padding: 0 1ch;
+  min-width: 22ch;
+  border: 2px solid var(--theme-border);
+  background: var(--theme-background);
+}
+.columns__item { display: flex; align-items: center; gap: 1ch; min-height: var(--control-min); cursor: pointer; white-space: nowrap; }
+
+@media (max-width: 63.9375rem) {
+  .explorer-bar__search { flex: 1 1 0; min-width: 0; }
+  .explorer-bar .explorer-bar__toggle { display: inline-flex; min-height: calc(var(--theme-line-height-base) * 2rem); }
+  .explorer-bar__panel {
+    display: none;
+    flex: 1 1 100%;
+    flex-direction: column;
+    gap: calc(var(--theme-line-height-base) * 0.25rem);
+    max-height: 55vh;
+    overflow-y: auto;
+  }
+  .explorer-bar.is-open .explorer-bar__panel { display: flex; }
+  .explorer-bar__panel .sacred-select { flex: none; width: 100%; }
+  .explorer-bar__chips { flex: none; }
+  /* Dentro de un panel con scroll, un menu flotante quedaria recortado. */
+  .columns__menu { position: static; }
 }
 
-.search-label {
-  display: block;
-  font-size: 0.85em;
-  color: var(--theme-text-subdued);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: calc(var(--theme-line-height-base) * 0.25rem);
+/* Apaisado o zoom alto: una barra fija se comeria la pantalla. */
+@media (max-height: 30rem) {
+  .explorer-bar { position: static; }
 }
+
+/* Que el foco del teclado no quede tapado bajo lo fijo (WCAG 2.4.11). */
+html:has(.explorer-bar) { scroll-padding-top: calc(var(--masthead-h) + var(--bar-h, 0px) + var(--control-min) + 4px); }
+#map { scroll-margin-top: calc(var(--masthead-h) + var(--bar-h, 0px)); }
 
 .search-input-wrapper {
   position: relative;
@@ -514,6 +580,15 @@ img, svg { max-width: 100%; }
 }
 
 .filter-chip__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-min);
+  min-height: var(--control-min);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: inherit;
   cursor: pointer;
   color: var(--theme-text-subdued);
   font-weight: 700;
@@ -577,9 +652,10 @@ img, svg { max-width: 100%; }
   box-shadow: inset 0 0 0 1px var(--theme-border);
 }
 
-@media (max-width: 63.9375rem) {
-  .datatable-wrap { overflow-x: auto; }
-}
+/* explorador.js pone .is-scrollx solo cuando la tabla no cabe. Dentro de una
+   caja con scroll, el thead se ancla a ella: el desplazamiento vuelve a 0. */
+.datatable-wrap.is-scrollx { overflow-x: auto; }
+.datatable-wrap.is-scrollx thead th { top: 0; }
 
 .datatable { width: 100%; border-collapse: collapse; text-align: left; }
 
@@ -593,8 +669,8 @@ img, svg { max-width: 100%; }
 
 .datatable thead th {
   position: sticky;
-  /* Justo debajo de la cabecera fija, que mide un control de alto. */
-  top: var(--masthead-h);
+  /* Debajo de la cabecera del sitio y de la barra de mandos. */
+  top: calc(var(--masthead-h) + var(--bar-h, 0px));
   z-index: var(--z-index-page-select);
   background: var(--theme-border);
   text-transform: uppercase;
@@ -629,10 +705,26 @@ img, svg { max-width: 100%; }
 
 .datatable__sort:focus-visible { outline: 2px solid var(--theme-text); outline-offset: -2px; }
 .datatable__dir { color: var(--theme-text); }
+/* Vacio no debe reservar el hueco: en movil ese caracter por columna cuenta. */
+.datatable__dir:empty { display: none; }
+@media (max-width: 30rem) {
+  .datatable { font-size: 0.85em; }
+  .datatable tr > th, .datatable tr > td { padding: 0 0.35ch; }
+}
 .datatable tbody tr { box-shadow: inset 0 -1px 0 0 var(--theme-border-subdued); }
 .datatable tbody tr:hover { background: var(--theme-focused-foreground-subdued); }
 .datatable td.num { text-align: right; font-variant-numeric: tabular-nums; }
-.datatable td.wrap { white-space: normal; min-width: 30ch; }
+.datatable td.wrap { white-space: normal; }
+.datatable td.wrap { width: 100%; max-width: 0; }
+.datatable td.wrap > .clip { max-width: none; min-width: 12ch; }
+.datatable td.wrap > .muted { min-width: 30ch; }
+.clip { max-width: clamp(16ch, 24vw, 48ch); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 63.9375rem) {
+  .datatable th, .datatable td { padding: 0 0.5ch; }
+  .clip { max-width: clamp(10ch, 30vw, 30ch); }
+  .datatable td.wrap > .clip { min-width: 9ch; }
+  .datatable td.wrap > .muted { min-width: 16ch; }
+}
 .datatable .muted { color: var(--theme-text-subdued); }
 
 .dot {

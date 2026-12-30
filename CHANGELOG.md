@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## v3.1 — Usabilidad y accesibilidad (fases A y B de la revisión UX/UI)
+
+- **Frecuencias y Repetidores a pantalla completa**: sin barra lateral ni entradilla; el índice del sitio queda plegado bajo la cabecera.
+- **Barra de mandos fija** con buscador, filtros, contador y la cabecera de la tabla debajo. En móvil los filtros se pliegan tras un botón.
+- **Cinco columnas por defecto** (tres o cuatro en móvil) y selector de columnas que recuerda la elección.
+- **Filas de altura uniforme**; las notas se muestran en una segunda línea con el botón «Notas».
+- Orden por relevancia, orden y sugerencias manejables con teclado, estado vacío que dice qué filtro quitar, anuncios para lector de pantalla y objetivos de 24 px.
+- Corregidos el desplazamiento lateral en móvil (portada, índice del curso y cabecera) y el botón de tema que quedaba fuera de la vista.
+
 ## v3.0 — Web única con todo el proyecto
 
 - **Todo el contenido en una sola web de 34 páginas**: frecuencias, repetidores, curso HAREC (19 temas), plan de bandas, guías de escucha, código Q, enlaces y marco legal, con índice lateral común, migas de pan, índice de página y navegación entre temas.

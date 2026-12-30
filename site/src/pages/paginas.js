@@ -178,27 +178,28 @@ ${card({
     : "";
 
   return `<section id="${escapeHtml(id)}">
-  <div class="toolbar">
-    <div class="toolbar__wide search-input-wrapper">
-      <label for="search-input" class="search-label">Buscar</label>
+  <div class="explorer-bar" role="search">
+    <div class="explorer-bar__search search-input-wrapper">
+      <label for="search-input" class="visually-hidden">Buscar</label>
       <input id="search-input" class="sacred-input js-search" type="search" placeholder="${escapeHtml(searchPlaceholder)}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-suggestions" aria-autocomplete="list" />
       <div id="search-suggestions" class="js-suggestions search-suggestions" role="listbox" aria-label="Sugerencias de búsqueda" style="display: none;"></div>
     </div>
-    <div class="filters-group">
-      <span class="filter-label">Filtros</span>
+    <button class="chip explorer-bar__toggle js-filters-toggle" type="button" aria-expanded="false" aria-controls="explorer-panel">Filtros</button>
+    <div class="explorer-bar__panel" id="explorer-panel">
       ${selects.map((s) => toolbarSelect(s.field, s.label)).join("")}
+      <div class="chips explorer-bar__chips">
+        ${chips.join("")}
+        <details class="columns js-columns">
+          <summary class="chip">Columnas</summary>
+          <fieldset class="columns__menu js-columns-menu"><legend class="visually-hidden">Columnas visibles</legend></fieldset>
+        </details>
+      </div>
     </div>
-  </div>
-
-  <div class="js-filter-chips" style="display: none; margin-top:calc(var(--theme-line-height-base) * 0.5rem)"></div>
-
-  <div class="chips" style="margin-top:calc(var(--theme-line-height-base) * 0.5rem)">
-    ${chips.join("")}
-  </div>
-
-  <div class="sacred-row-between" style="margin:calc(var(--theme-line-height-base) * 0.5rem) 0">
-    <span class="mono-dim"><strong class="js-count">0</strong> resultados <span class="js-sortnote"></span></span>
-    <span class="js-status loading" role="status"></span>
+    <div class="explorer-bar__status">
+      <span class="mono-dim"><strong class="js-count">0</strong> resultados <span class="js-sortnote"></span></span>
+      <div class="js-filter-chips" style="display: none;"></div>
+      <span class="js-status loading" role="status"></span>
+    </div>
   </div>
   <p class="visually-hidden js-count-live" role="status" aria-live="polite"></p>
 
@@ -235,6 +236,7 @@ export function frecuencias({ freq }) {
 
   const chips = [
     '<button class="chip js-verified" type="button" aria-pressed="false">Solo verificadas</button>',
+    '<button class="chip js-notes" type="button" aria-pressed="false">Notas</button>',
     '<button class="chip js-only-selected" type="button" aria-pressed="false">Solo seleccionadas</button>',
     '<button class="chip js-map-toggle" type="button" aria-pressed="false">▤ Mapa</button>',
     '<button class="chip js-reset" type="button">Limpiar filtros</button>',

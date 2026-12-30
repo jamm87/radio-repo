@@ -95,6 +95,25 @@
     return filtered.slice(0, limit || 8);
   }
 
+  // Celda de una sola linea: la altura de fila no depende del texto.
+  function clip(value) {
+    return '<div class="clip" title="' + esc(value) + '">' + esc(value) + "</div>";
+  }
+
+  function readStore(name) {
+    try {
+      return JSON.parse(localStorage.getItem(name));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function writeStore(name, value) {
+    try {
+      localStorage.setItem(name, JSON.stringify(value));
+    } catch (e) {}
+  }
+
   function fillSelect(select, values, label) {
     if (!select) return;
     var options = ['<option value="">' + esc(label) + "</option>"];
@@ -293,7 +312,142 @@
       suggestionIndex: [],
       suggestionShown: [],
       suggestionFocused: -1,
+      notes: false,
     };
+
+    var narrow = window.matchMedia("(max-width: 63.9375rem)");
+    var colsKey = "radio-cols-" + config.id;
+    var notesKey = "radio-notes-" + config.id;
+    state.notes = readStore(notesKey) === true;
+
+    function visibleColumns() {
+      var chosen = readStore(colsKey);
+      if (!Array.isArray(chosen)) chosen = narrow.matches ? config.narrowColumns : config.defaultColumns;
+      return config.columns.filter(function (column) {
+        return config.lockedColumns.indexOf(column.field) !== -1 || chosen.indexOf(column.field) !== -1;
+      });
+    }
+
+    function applyColumns() {
+      var shown = visibleColumns().map(function (column) { return column.field; });
+      root.querySelectorAll("th[data-sort]").forEach(function (th) {
+        th.hidden = shown.indexOf(th.dataset.sort) === -1;
+      });
+      root.querySelectorAll("[data-column]").forEach(function (box) {
+        box.checked = shown.indexOf(box.dataset.column) !== -1;
+      });
+      // Ordenar por una columna que ya no se ve dejaria el orden sin explicacion.
+      if (state.sort.key !== REL && shown.indexOf(state.sort.key) === -1) state.sort = { key: REL, dir: 1 };
+    }
+
+    /*
+      La barra de mandos es fija y su altura cambia (chips, filtros plegados,
+      saltos de linea): la cabecera de la tabla se ancla a la altura medida.
+      Y la tabla solo se convierte en contenedor de scroll horizontal cuando de
+      verdad no cabe, porque eso desactiva la cabecera fija.
+    */
+    function watchLayout() {
+      var bar = $(".explorer-bar");
+      var wrap = $(".datatable-wrap");
+      var table = $(".datatable");
+      if (!bar || !wrap || !table) return;
+      var measure = function () {
+        var fixed = getComputedStyle(bar).position === "sticky";
+        document.documentElement.style.setProperty("--bar-h", (fixed ? bar.offsetHeight : 0) + "px");
+        wrap.classList.toggle("is-scrollx", table.scrollWidth > wrap.clientWidth + 1);
+      };
+      if (window.ResizeObserver) {
+        var observer = new ResizeObserver(measure);
+        observer.observe(bar);
+        observer.observe(wrap);
+        observer.observe(table);
+      }
+      // Cambiar solo la altura de la ventana tambien suelta o fija la barra.
+      window.addEventListener("resize", measure);
+      measure();
+    }
+
+    // Al cambiar un filtro a mitad de tabla, volver al principio de la lista:
+    // si no, se ve un tramo arbitrario de unos resultados distintos.
+    var lastSignature = null;
+    function scrollToResults() {
+      var signature = JSON.stringify([state.filters, state.onlyVerified, state.onlySelected]);
+      var changed = lastSignature !== null && signature !== lastSignature;
+      lastSignature = signature;
+      if (!changed) return;
+      var bar = $(".explorer-bar");
+      var gap = $(".datatable-wrap").getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+      if (gap < 0) window.scrollBy({ top: gap, behavior: "instant" });
+    }
+
+    function updateFilterCount() {
+      var button = $(".js-filters-toggle");
+      if (!button) return;
+      var total = config.selects.filter(function (select) { return state.filters[select.field]; }).length +
+        (state.onlyVerified ? 1 : 0) + (state.onlySelected ? 1 : 0);
+      button.textContent = total ? "Filtros (" + total + ")" : "Filtros";
+    }
+
+    function buildColumnMenu() {
+      var menu = $(".js-columns-menu");
+      if (!menu) return;
+      config.columns.forEach(function (column) {
+        var locked = config.lockedColumns.indexOf(column.field) !== -1;
+        var label = document.createElement("label");
+        label.className = "columns__item";
+        label.innerHTML = '<input type="checkbox" data-column="' + esc(column.field) + '"' +
+          (locked ? " disabled" : "") + "> " + esc(column.label);
+        menu.appendChild(label);
+      });
+      menu.addEventListener("change", function () {
+        var chosen = [];
+        menu.querySelectorAll("[data-column]:checked").forEach(function (box) {
+          chosen.push(box.dataset.column);
+        });
+        writeStore(colsKey, chosen);
+        applyColumns();
+        render();
+      });
+    }
+
+    function bindBar() {
+      var details = $(".js-columns");
+      var toggle = $(".js-filters-toggle");
+      var bar = $(".explorer-bar");
+      buildColumnMenu();
+      if (details) {
+        details.addEventListener("keydown", function (event) {
+          if (event.key !== "Escape" || !details.open) return;
+          details.open = false;
+          details.querySelector("summary").focus();
+        });
+        document.addEventListener("mousedown", function (event) {
+          if (!details.contains(event.target)) details.open = false;
+        });
+      }
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          var open = bar.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+        });
+      }
+      var notes = $(".js-notes");
+      if (notes) {
+        notes.setAttribute("aria-pressed", String(state.notes));
+        notes.addEventListener("click", function () {
+          state.notes = !state.notes;
+          writeStore(notesKey, state.notes);
+          notes.setAttribute("aria-pressed", String(state.notes));
+          render();
+        });
+      }
+      var onBreakpoint = function () {
+        applyColumns();
+        render();
+      };
+      if (narrow.addEventListener) narrow.addEventListener("change", onBreakpoint);
+      watchLayout();
+    }
 
     var mapApi = createMap($(".js-map"));
     var searchEl = $(".js-search");
@@ -343,10 +497,11 @@
 
     function render() {
       state.filtered = applySort(state.items.filter(matches));
+      var columns = visibleColumns();
 
       if (!state.filtered.length) {
         bodyEl.innerHTML =
-          '<tr><td colspan="' + (config.columns.length + 1) + '">' + emptyStateHtml() + "</td></tr>";
+          '<tr><td colspan="' + (columns.length + 1) + '">' + emptyStateHtml() + "</td></tr>";
       } else {
         var html = new Array(state.filtered.length);
         for (var i = 0; i < state.filtered.length; i++) {
@@ -355,9 +510,9 @@
           var cells = ['<td><label class="sacred-checkbox"><input type="checkbox" class="js-row" data-key="' +
             esc(itemKey) + '"' + (state.selected.has(itemKey) ? " checked" : "") +
             ' aria-label="Seleccionar ' + esc(config.label(item)) + '"><span class="sacred-checkbox__figure" aria-hidden="true"></span></label></td>'];
-          for (var c = 0; c < config.columns.length; c++) {
-            var column = config.columns[c];
-            cells.push('<td class="' + (column.cellClass || "") + '">' + column.render(item) + "</td>");
+          for (var c = 0; c < columns.length; c++) {
+            var column = columns[c];
+            cells.push('<td class="' + (column.cellClass || "") + '">' + column.render(item, state) + "</td>");
           }
           html[i] = "<tr>" + cells.join("") + "</tr>";
         }
@@ -369,6 +524,8 @@
       updateSelectionInfo();
       updateFilterChips();
       syncSortIndicators();
+      updateFilterCount();
+      scrollToResults();
       syncUrl();
     }
 
@@ -480,7 +637,7 @@
         el.value = "";
       });
       root.querySelectorAll('[aria-pressed="true"]').forEach(function (el) {
-        if (el.classList.contains("tint-swatch")) return;
+        if (el.classList.contains("tint-swatch") || el.classList.contains("js-notes")) return;
         el.setAttribute("aria-pressed", "false");
       });
       render();
@@ -510,7 +667,7 @@
       config.selects.forEach(function (select) {
         var value = state.filters[select.field];
         if (value) {
-          activeFilters.push({ field: select.field, label: select.label, value: value });
+          activeFilters.push({ field: select.field, label: select.label.split(":")[0], value: value });
         }
       });
 
@@ -523,8 +680,8 @@
       filterChipsEl.style.display = "flex";
       var html = activeFilters.map(function (filter) {
         return '<span class="filter-chip">' +
-          esc(filter.value) +
-          '<button class="filter-chip__remove" data-field="' + esc(filter.field) + '" aria-label="Eliminar filtro ' + esc(filter.value) + '">×</button>' +
+          esc(filter.label) + ": " + esc(filter.value) +
+          '<button type="button" class="filter-chip__remove" data-field="' + esc(filter.field) + '" aria-label="Eliminar filtro ' + esc(filter.value) + '">×</button>' +
           '</span>';
       }).join("");
 
@@ -826,6 +983,7 @@
           mapButton.setAttribute("aria-pressed", String(open));
           container.setAttribute("aria-hidden", String(!open));
           if (!open) return;
+          container.scrollIntoView({ block: "start" });
           container.innerHTML = '<div class="map-loading" role="status">Cargando mapa…</div>';
           mapApi
             .ensure()
@@ -861,6 +1019,8 @@
         state.suggestionIndex = buildSuggestions(state.items, config);
         readUrl();
         bind();
+        bindBar();
+        applyColumns();
         if (statusEl) statusEl.textContent = "";
         render();
       })
@@ -874,5 +1034,5 @@
       });
   }
 
-  RADIO.explorer = { mount: mount, esc: esc, fmtMhz: fmtMhz, norm: norm, parseShift: parseShift, chirpRows: chirpRows, download: download };
+  RADIO.explorer = { mount: mount, clip: clip, esc: esc, fmtMhz: fmtMhz, norm: norm, parseShift: parseShift, chirpRows: chirpRows, download: download };
 })();

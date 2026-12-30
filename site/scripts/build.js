@@ -257,9 +257,7 @@ emit({
 emit({
   path: "frecuencias/",
   title: "Frecuencias",
-  eyebrow: "Escuchar",
-  lede: `${new Intl.NumberFormat("es-ES").format(freq.resumen.total)} frecuencias publicables de banda aérea, radioafición, PMR446, marítimo, radiodifusión y servicios. Filtra, consulta el mapa y exporta memorias para CHIRP.`,
-  trail: [{ label: "Inicio", path: "" }, { label: "Frecuencias" }],
+  app: true,
   wide: true,
   body: Paginas.frecuencias({ freq }),
   scripts: `<script src="../assets/explorador.js" defer></script>
@@ -269,9 +267,7 @@ emit({
 emit({
   path: "repetidores/",
   title: "Repetidores y balizas",
-  eyebrow: "Escuchar",
-  lede: `Listado nacional de la URE: ${rep.resumen.repetidores} repetidores y ${rep.resumen.balizas} balizas, con canal, desplazamiento, subtono y posición aproximada.`,
-  trail: [{ label: "Inicio", path: "" }, { label: "Repetidores" }],
+  app: true,
   wide: true,
   body: Paginas.repetidores({ rep }),
   scripts: `<script src="../assets/explorador.js" defer></script>
@@ -469,6 +465,11 @@ function clienteFrecuencias() {
   E.mount("explorador", {
     src: "../data/frecuencias.json",
     csvName: "radio-es-frecuencias-chirp.csv",
+    id: "frecuencias",
+    // Lo que se usa para decidir; el resto se activa en "Columnas".
+    defaultColumns: ["f", "n", "m", "b", "e"],
+    narrowColumns: ["f", "n", "m"],
+    lockedColumns: ["f", "n"],
     extract: function (p) { return p.items; },
     key: function (d) { return d.f + "|" + d.n; },
     label: function (d) { return d.n; },
@@ -496,7 +497,8 @@ function clienteFrecuencias() {
     ],
     columns: [
       { field: "f", label: "MHz", numeric: true, cellClass: "num", render: function (d) { return fmt(d.f); } },
-      { field: "n", label: "Nombre", cellClass: "wrap", render: function (d) {
+      { field: "n", label: "Nombre", cellClass: "wrap", render: function (d, view) {
+          if (!view.notes) return E.clip(d.n);
           return esc(d.n) + (d.notas ? '<div class="muted">' + esc(d.notas) + "</div>" : "");
         } },
       { field: "m", label: "Modo", render: function (d) { return esc(d.m); } },
@@ -508,7 +510,7 @@ function clienteFrecuencias() {
           if (d.v === 1) return '<span class="pill">' + esc(d.e) + "</span>";
           return '<span class="pill pill--off">sin verificar</span>';
         } },
-      { field: "fuente", label: "Fuente", cellClass: "wrap", render: function (d) { return '<span class="muted">' + esc(d.fuente) + "</span>"; } }
+      { field: "fuente", label: "Fuente", cellClass: "wrap", render: function (d) { return '<span class="muted">' + E.clip(d.fuente) + "</span>"; } }
     ],
     toChirp: function (d) {
       return { name: d.n, freq: d.f, mode: d.m, comment: (d.notas || "") + (d.z ? " [" + d.z + "]" : "") };
@@ -542,6 +544,10 @@ function clienteRepetidores() {
   E.mount("explorador", {
     src: "../data/repetidores.json",
     csvName: "radio-es-repetidores-chirp.csv",
+    id: "repetidores",
+    defaultColumns: ["f", "call", "m", "shift", "ctcss"],
+    narrowColumns: ["f", "call", "shift", "ctcss"],
+    lockedColumns: ["f", "call"],
     extract: function (p) { return p.items; },
     key: function (d) { return d.f + "|" + d.call; },
     label: function (d) { return d.call; },
@@ -572,7 +578,7 @@ function clienteRepetidores() {
       { field: "ctcss", label: "CTCSS", cellClass: "num", render: function (d) { return d.ctcss ? esc(d.ctcss) : '<span class="muted">—</span>'; } },
       { field: "canal", label: "Canal", render: function (d) { return esc(d.canal || "—"); } },
       { field: "loc", label: "Locator", render: function (d) { return '<span class="muted">' + esc(d.loc) + "</span>"; } },
-      { field: "titular", label: "Titular", cellClass: "wrap", render: function (d) { return esc(d.titular); } }
+      { field: "titular", label: "Titular", cellClass: "wrap", render: function (d) { return E.clip(d.titular); } }
     ],
     toChirp: function (d) {
       var shift = E.parseShift(d.shift);
