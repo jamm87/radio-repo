@@ -9,6 +9,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN11CL",
+  "Localidad": "Montcada i Reixac",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "Unio de Radioaficionats de Catalunya",
   "Estado": "Activo"
@@ -23,6 +25,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM08PV",
+  "Localidad": "Sant Josep de sa Talaia",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Ibiza",
   "Estado": "Activo"
@@ -37,6 +41,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IL18UM",
+  "Localidad": "San Cristóbal de La Laguna",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE La Palma",
   "Estado": "Activo"
@@ -51,6 +57,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN01WU",
+  "Localidad": "Balsareny",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "URE Bages",
   "Estado": "Activo"
@@ -65,6 +73,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IL18UM",
+  "Localidad": "San Cristóbal de La Laguna",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE La Palma",
   "Estado": "Activo"
@@ -79,6 +89,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN82PO",
+  "Localidad": "Peñacerrada",
+  "Provincia": "Álava",
   "Altitud_m": "",
   "Titular": "Radio Club Rioja",
   "Estado": "Activo"
@@ -93,6 +105,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN92AD",
+  "Localidad": "Alfaro",
+  "Provincia": "La Rioja",
   "Altitud_m": "",
   "Titular": "Radio Club Rioja",
   "Estado": "Activo"
@@ -107,6 +121,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "",
   "Locator": "IN63CO",
+  "Localidad": "Ortigueira",
+  "Provincia": "La Coruña",
   "Altitud_m": "",
   "Titular": "URE Coruña",
   "Estado": "Activo"
@@ -121,6 +137,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN53UK",
+  "Localidad": "Ares",
+  "Provincia": "La Coruña",
   "Altitud_m": "",
   "Titular": "Radio Club Fene EA1RKF",
   "Estado": "Activo"
@@ -135,6 +153,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "71.9",
   "Locator": "IN70OM",
+  "Localidad": "Riofrío",
+  "Provincia": "Ávila",
   "Altitud_m": "",
   "Titular": "Club Radioaficionados Abulenses",
   "Estado": "Activo"
@@ -149,6 +169,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IN52QQ",
+  "Localidad": "Valga",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "R.C. SAR Santiago",
   "Estado": "Activo"
@@ -163,6 +185,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IN63FK",
+  "Localidad": "Abadín",
+  "Provincia": "Lugo",
   "Altitud_m": "",
   "Titular": "URE Terracha",
   "Estado": "Activo"
@@ -177,6 +201,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "IN62JR",
+  "Localidad": "Triacastela",
+  "Provincia": "Lugo",
   "Altitud_m": "",
   "Titular": "R.C. Lugo",
   "Estado": "Activo"
@@ -191,6 +217,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "67.0",
   "Locator": "IN71CM",
+  "Localidad": "Zamora",
+  "Provincia": "Zamora",
   "Altitud_m": "",
   "Titular": "URE Zamora",
   "Estado": "Activo"
@@ -205,6 +233,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "67.0",
   "Locator": "IN83CK",
+  "Localidad": "Marina de Cudeyo",
+  "Provincia": "Cantabria",
   "Altitud_m": "",
   "Titular": "URE Cantabria",
   "Estado": "Activo"
@@ -219,6 +249,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN71QX",
+  "Localidad": "Autilla del Pino",
+  "Provincia": "Palencia",
   "Altitud_m": "",
   "Titular": "Asociación Palentina de Radioaficionados",
   "Estado": "Activo"
@@ -233,6 +265,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "",
   "Locator": "IN63GO",
+  "Localidad": "Cervo",
+  "Provincia": "Lugo",
   "Altitud_m": "",
   "Titular": "R.C. Costa Lugo",
   "Estado": "Activo"
@@ -247,6 +281,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "IN73TA",
+  "Localidad": "Hermandad de Campoo de Suso",
+  "Provincia": "Cantabria",
   "Altitud_m": "",
   "Titular": "Radio Club Radioaficionados Montañeses",
   "Estado": "Activo"
@@ -261,6 +297,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "123",
   "Locator": "IN83GK",
+  "Localidad": "Santoña",
+  "Provincia": "Cantabria",
   "Altitud_m": "",
   "Titular": "Radio Club Radioaficionados Montañeses",
   "Estado": "Activo"
@@ -275,6 +313,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "",
   "Locator": "IN53PG",
+  "Localidad": "Carballo",
+  "Provincia": "La Coruña",
   "Altitud_m": "",
   "Titular": "Club Bergantiños de Radio",
   "Estado": "Activo"
@@ -289,6 +329,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN72EU",
+  "Localidad": "La Pola de Gordón",
+  "Provincia": "León",
   "Altitud_m": "",
   "Titular": "URE León",
   "Estado": "Activo"
@@ -303,6 +345,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IN73BJ",
+  "Localidad": "Oviedo",
+  "Provincia": "Asturias",
   "Altitud_m": "",
   "Titular": "URE Oviedo",
   "Estado": "Activo"
@@ -317,6 +361,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "",
   "Locator": "IN63TI",
+  "Localidad": "Tineo",
+  "Provincia": "Asturias",
   "Altitud_m": "1049",
   "Titular": "(PEÑAS MIRO TAURO 1.049 m.) - URE Asturias",
   "Estado": "Activo"
@@ -331,6 +377,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN52PC",
+  "Localidad": "Gondomar",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "URE Baixo Miño",
   "Estado": "Activo"
@@ -345,6 +393,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IN72CX",
+  "Localidad": "Lena",
+  "Provincia": "Asturias",
   "Altitud_m": "1850",
   "Titular": "Cuitu Negru (1850 m.) - URE Asturias",
   "Estado": "Activo"
@@ -359,6 +409,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "IN73JK",
+  "Localidad": "Parres",
+  "Provincia": "Asturias",
   "Altitud_m": "1161",
   "Titular": "(Pico Pienzu 1.161 m.) - URE Asturias",
   "Estado": "Activo"
@@ -373,6 +425,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "IN70WW",
+  "Localidad": "Segovia",
+  "Provincia": "Segovia",
   "Altitud_m": "",
   "Titular": "URE Segovia",
   "Estado": "Activo"
@@ -387,6 +441,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN62CI",
+  "Localidad": "O Pereiro de Aguiar",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -401,6 +457,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "",
   "Locator": "IN81UW",
+  "Localidad": "Castilfrío de la Sierra",
+  "Provincia": "Soria",
   "Altitud_m": "",
   "Titular": "URE Soria",
   "Estado": "Activo"
@@ -415,6 +473,8 @@
   "Canal": "RV49",
   "Subtono_CTCSS": "",
   "Locator": "IN73WG",
+  "Localidad": "Los Corrales de Buelna",
+  "Provincia": "Cantabria",
   "Altitud_m": "",
   "Titular": "Sección URE Torrelavega",
   "Estado": "Activo"
@@ -429,6 +489,8 @@
   "Canal": "RV49",
   "Subtono_CTCSS": "",
   "Locator": "IN62RJ",
+  "Localidad": "Castrillo de Cabrera",
+  "Provincia": "León",
   "Altitud_m": "",
   "Titular": "URE El Bierzo",
   "Estado": "Activo"
@@ -443,6 +505,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN82JG",
+  "Localidad": "Santa Cruz del Valle Urbión",
+  "Provincia": "Burgos",
   "Altitud_m": "",
   "Titular": "URE Burgos",
   "Estado": "Activo"
@@ -457,6 +521,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "67.0",
   "Locator": "IN71QO",
+  "Localidad": "Tudela de Duero",
+  "Provincia": "Valladolid",
   "Altitud_m": "",
   "Titular": "URE Valladolid",
   "Estado": "Activo"
@@ -471,6 +537,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IN52PH",
+  "Localidad": "Moaña",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "URE Vigo",
   "Estado": "Activo"
@@ -485,6 +553,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN52UP",
+  "Localidad": "Forcarei",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "Subtono 88,5 Hz URE Rías Baixas",
   "Estado": "Activo"
@@ -499,6 +569,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "IN62IG",
+  "Localidad": "A Pobra de Trives",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -513,6 +585,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN60VM",
+  "Localidad": "Monsagro",
+  "Provincia": "Salamanca",
   "Altitud_m": "",
   "Titular": "URE Salamanca",
   "Estado": "Activo"
@@ -527,6 +601,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "74.4",
   "Locator": "IN72ST",
+  "Localidad": "Cervera de Pisuerga",
+  "Provincia": "Palencia",
   "Altitud_m": "",
   "Titular": "Asociación Palentina de Radioaficionados",
   "Estado": "Activo"
@@ -541,6 +617,8 @@
   "Canal": "RV46",
   "Subtono_CTCSS": "",
   "Locator": "IN62EI",
+  "Localidad": "Parada de Sil",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -555,6 +633,8 @@
   "Canal": "RV51",
   "Subtono_CTCSS": "",
   "Locator": "IN62EI",
+  "Localidad": "Parada de Sil",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -569,6 +649,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "IN83ND",
+  "Localidad": "Ceberio",
+  "Provincia": "Vizcaya",
   "Altitud_m": "",
   "Titular": "Radio Club Unzueta",
   "Estado": "Activo"
@@ -583,6 +665,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "",
   "Locator": "IN83RF",
+  "Localidad": "Mallabia",
+  "Provincia": "Vizcaya",
   "Altitud_m": "",
   "Titular": "URE Vizcaya",
   "Estado": "Activo"
@@ -597,6 +681,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IN83JE",
+  "Localidad": "Valmaseda",
+  "Provincia": "Vizcaya",
   "Altitud_m": "",
   "Titular": "URE Vizcaya",
   "Estado": "Activo"
@@ -611,6 +697,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "",
   "Locator": "IN83XF",
+  "Localidad": "Andoain",
+  "Provincia": "Guipúzcoa",
   "Altitud_m": "",
   "Titular": "URE San Sebastián",
   "Estado": "Activo"
@@ -625,6 +713,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IN93BH",
+  "Localidad": "Oyarzun",
+  "Provincia": "Guipúzcoa",
   "Altitud_m": "",
   "Titular": "URE San Sebastián",
   "Estado": "Activo"
@@ -639,6 +729,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "IN91SR",
+  "Localidad": "Alcubierre",
+  "Provincia": "Huesca",
   "Altitud_m": "",
   "Titular": "URE Zaragoza",
   "Estado": "Activo"
@@ -653,6 +745,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "",
   "Locator": "IN91GJ",
+  "Localidad": "El Frasno",
+  "Provincia": "Zaragoza",
   "Altitud_m": "",
   "Titular": "URE Zaragoza",
   "Estado": "Activo"
@@ -667,6 +761,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IN91NP",
+  "Localidad": "Zaragoza",
+  "Provincia": "Zaragoza",
   "Altitud_m": "",
   "Titular": "URE Zaragoza",
   "Estado": "Activo"
@@ -681,6 +777,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IN92RI",
+  "Localidad": "Las Peñas de Riglos",
+  "Provincia": "Huesca",
   "Altitud_m": "",
   "Titular": "URE Huesca",
   "Estado": "Activo"
@@ -695,6 +793,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "",
   "Locator": "IN90LC",
+  "Localidad": "Camarena de la Sierra",
+  "Provincia": "Teruel",
   "Altitud_m": "",
   "Titular": "URE Teruel",
   "Estado": "Activo"
@@ -709,6 +809,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "88.5",
   "Locator": "JN01EM",
+  "Localidad": "Fraga",
+  "Provincia": "Huesca",
   "Altitud_m": "",
   "Titular": "URE Valle del Cinca",
   "Estado": "Activo"
@@ -723,6 +825,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "IN83PI",
+  "Localidad": "Busturia",
+  "Provincia": "Vizcaya",
   "Altitud_m": "",
   "Titular": "As. Euskobite Elkarte",
   "Estado": "Activo"
@@ -737,6 +841,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IN82QU",
+  "Localidad": "Vitoria",
+  "Provincia": "Álava",
   "Altitud_m": "",
   "Titular": "RC Foronda",
   "Estado": "Activo"
@@ -751,6 +857,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "",
   "Locator": "IN82RX",
+  "Localidad": "Salinas de Léniz",
+  "Provincia": "Guipúzcoa",
   "Altitud_m": "",
   "Titular": "RC Foronda",
   "Estado": "Activo"
@@ -765,6 +873,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN93FQ",
+  "Localidad": "",
+  "Provincia": "",
   "Altitud_m": "",
   "Titular": "URE Navarra",
   "Estado": "Activo"
@@ -779,6 +889,8 @@
   "Canal": "RV55",
   "Subtono_CTCSS": "",
   "Locator": "IN83CH",
+  "Localidad": "Penagos",
+  "Provincia": "Cantabria",
   "Altitud_m": "",
   "Titular": "Radioaficionados del Bidasoa",
   "Estado": "Activo"
@@ -793,6 +905,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "",
   "Locator": "IN83CH",
+  "Localidad": "Penagos",
+  "Provincia": "Cantabria",
   "Altitud_m": "",
   "Titular": "Radioaficionados del Bidasoa",
   "Estado": "Activo"
@@ -807,6 +921,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "88.5",
   "Locator": "JN01VO",
+  "Localidad": "el Bruc",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "AMIRED",
   "Estado": "Activo"
@@ -821,6 +937,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "77.0",
   "Locator": "JN12BE",
+  "Localidad": "les Llosses",
+  "Provincia": "Gerona",
   "Altitud_m": "",
   "Titular": "R.C. Ripollés",
   "Estado": "Activo"
@@ -835,6 +953,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "123.0",
   "Locator": "JN01SU",
+  "Localidad": "Pinós",
+  "Provincia": "Lérida",
   "Altitud_m": "",
   "Titular": "Asoc. Radioaf. Solsonés",
   "Estado": "Activo"
@@ -849,6 +969,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "88.5",
   "Locator": "JN00ET",
+  "Localidad": "Roquetes",
+  "Provincia": "Tarragona",
   "Altitud_m": "",
   "Titular": "AMIRED",
   "Estado": "Activo"
@@ -863,6 +985,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "",
   "Locator": "JN11ES",
+  "Localidad": "Montseny",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "URE Catalunya",
   "Estado": "Activo"
@@ -877,6 +1001,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "JN11BJ",
+  "Localidad": "Barcelona",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "URE Barcelona",
   "Estado": "Activo"
@@ -891,6 +1017,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "JN01WU",
+  "Localidad": "Balsareny",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "URE Bages",
   "Estado": "Activo"
@@ -905,6 +1033,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "JN12LG",
+  "Localidad": "Figueres",
+  "Provincia": "Gerona",
   "Altitud_m": "",
   "Titular": "URE Alt Empordá",
   "Estado": "Activo"
@@ -919,6 +1049,8 @@
   "Canal": "RV59",
   "Subtono_CTCSS": "",
   "Locator": "JN01CT",
+  "Localidad": "Binaced",
+  "Provincia": "Huesca",
   "Altitud_m": "",
   "Titular": "Unión Radioaficionados Osona (URO)",
   "Estado": "Activo"
@@ -933,6 +1065,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "77.0",
   "Locator": "JN02IP",
+  "Localidad": "Viella Mitg Arán",
+  "Provincia": "Lérida",
   "Altitud_m": "",
   "Titular": "URE Valle de Arán",
   "Estado": "Activo"
@@ -947,6 +1081,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "",
   "Locator": "JN02JA",
+  "Localidad": "Àger",
+  "Provincia": "Lérida",
   "Altitud_m": "",
   "Titular": "Radio Club Lleida",
   "Estado": "Activo"
@@ -961,6 +1097,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "JN01HO",
+  "Localidad": "Lérida",
+  "Provincia": "Lérida",
   "Altitud_m": "",
   "Titular": "Radio Club Lleida",
   "Estado": "Activo"
@@ -975,6 +1113,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "",
   "Locator": "JN12GA",
+  "Localidad": "Susqueda",
+  "Provincia": "Gerona",
   "Altitud_m": "",
   "Titular": "URE Gironés",
   "Estado": "Activo"
@@ -989,6 +1129,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "",
   "Locator": "JN12ED",
+  "Localidad": "la Vall d'en Bas",
+  "Provincia": "Gerona",
   "Altitud_m": "",
   "Titular": "URE Garrotxa",
   "Estado": "Activo"
@@ -1003,6 +1145,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "JN11MT",
+  "Localidad": "Castell d'Aro, Platja d'Aro i s'Agaró",
+  "Provincia": "Gerona",
   "Altitud_m": "",
   "Titular": "URE Baix Empordà",
   "Estado": "Activo"
@@ -1017,6 +1161,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN12LG",
+  "Localidad": "Figueres",
+  "Provincia": "Gerona",
   "Altitud_m": "",
   "Titular": "Sección URE Alt Empordá",
   "Estado": "Activo"
@@ -1031,6 +1177,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IN80DK",
+  "Localidad": "Madrid",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "Sección URE Madrid / Colaboradores Radio Club EIT EA4RCT",
   "Estado": "Activo"
@@ -1045,6 +1193,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "82.5",
   "Locator": "IN80CI",
+  "Localidad": "Leganés",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Alcorcón",
   "Estado": "Activo"
@@ -1059,6 +1209,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "97.4",
   "Locator": "IN70WR",
+  "Localidad": "Los Molinos",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Sierra Guadarrama",
   "Estado": "Activo"
@@ -1073,6 +1225,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80DJ",
+  "Localidad": "Madrid",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Central",
   "Estado": "Activo"
@@ -1087,6 +1241,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "",
   "Locator": "IM88JO",
+  "Localidad": "Torre de Juan Abad",
+  "Provincia": "Ciudad Real",
   "Altitud_m": "",
   "Titular": "URE Ciudad Real",
   "Estado": "Activo"
@@ -1101,6 +1257,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "85.4",
   "Locator": "IN79VA",
+  "Localidad": "",
+  "Provincia": "",
   "Altitud_m": "",
   "Titular": "URE Ciudad Real",
   "Estado": "Activo"
@@ -1115,6 +1273,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IN80QT",
+  "Localidad": "Cifuentes",
+  "Provincia": "Guadalajara",
   "Altitud_m": "",
   "Titular": "URE Cifuentes",
   "Estado": "Fuera de servicio"
@@ -1129,6 +1289,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "IM78WO",
+  "Localidad": "Hinojosas de Calatrava",
+  "Provincia": "Ciudad Real",
   "Altitud_m": "",
   "Titular": "R.C. Puertollano",
   "Estado": "Activo"
@@ -1143,6 +1305,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "67.0",
   "Locator": "IN60XA",
+  "Localidad": "Plasencia",
+  "Provincia": "Cáceres",
   "Altitud_m": "",
   "Titular": "URE Plasencia",
   "Estado": "Activo"
@@ -1157,6 +1321,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IM69TL",
+  "Localidad": "Cáceres",
+  "Provincia": "Cáceres",
   "Altitud_m": "",
   "Titular": "URE Cáceres",
   "Estado": "Activo"
@@ -1171,6 +1337,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM79GA",
+  "Localidad": "Navalvillar de Pela",
+  "Provincia": "Badajoz",
   "Altitud_m": "",
   "Titular": "RC Francisco de Orellana",
   "Estado": "Activo"
@@ -1185,6 +1353,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM68PL",
+  "Localidad": "Salvatierra de los Barros",
+  "Provincia": "Badajoz",
   "Altitud_m": "",
   "Titular": "URE Badajoz",
   "Estado": "Activo"
@@ -1199,6 +1369,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM68SU",
+  "Localidad": "Arroyo de San Serván",
+  "Provincia": "Badajoz",
   "Altitud_m": "",
   "Titular": "Subtono 88.5 URE Mérida",
   "Estado": "Activo"
@@ -1213,6 +1385,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "67.0",
   "Locator": "IN70PD",
+  "Localidad": "El Real de San Vicente",
+  "Provincia": "Toledo",
   "Altitud_m": "",
   "Titular": "URE Talavera de la Reina",
   "Estado": "Activo"
@@ -1227,6 +1401,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IM79XV",
+  "Localidad": "Toledo",
+  "Provincia": "Toledo",
   "Altitud_m": "",
   "Titular": "URE Toledo",
   "Estado": "Activo"
@@ -1241,6 +1417,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "",
   "Locator": "IM98NS",
+  "Localidad": "Villena",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "URE Cuenca",
   "Estado": "Activo"
@@ -1255,6 +1433,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "67.0",
   "Locator": "IN80WC",
+  "Localidad": "Cuenca",
+  "Provincia": "Cuenca",
   "Altitud_m": "",
   "Titular": "URE Cuenca",
   "Estado": "Activo"
@@ -1269,6 +1449,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "IM88TP",
+  "Localidad": "Peñascosa",
+  "Provincia": "Albacete",
   "Altitud_m": "",
   "Titular": "URAB",
   "Estado": "Activo"
@@ -1283,6 +1465,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "",
   "Locator": "IM97MO",
+  "Localidad": "Cartagena",
+  "Provincia": "Murcia",
   "Altitud_m": "",
   "Titular": "URE Cartagena",
   "Estado": "Activo"
@@ -1297,6 +1481,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "118.8",
   "Locator": "JM08BU",
+  "Localidad": "Denia",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "Subtono 118,8 Hz - Radio Club Montgó Denia",
   "Estado": "Activo"
@@ -1311,6 +1497,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM98OL",
+  "Localidad": "Elda",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "URE Elda",
   "Estado": "Activo"
@@ -1325,6 +1513,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM98SI",
+  "Localidad": "Alicante",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "URE Alicante",
   "Estado": "Activo"
@@ -1339,6 +1529,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "JN00AC",
+  "Localidad": "Cabanes",
+  "Provincia": "Castellón",
   "Altitud_m": "",
   "Titular": "URE Castellón",
   "Estado": "Activo"
@@ -1353,6 +1545,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM98RP",
+  "Localidad": "Ibi",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "URE Alcoy",
   "Estado": "Activo"
@@ -1367,6 +1561,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM97FU",
+  "Localidad": "Totana",
+  "Provincia": "Murcia",
   "Altitud_m": "",
   "Titular": "URE Murcia",
   "Estado": "Activo"
@@ -1381,6 +1577,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IM98VW",
+  "Localidad": "Beniarjó",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "Radio Club Gandía",
   "Estado": "Activo"
@@ -1395,6 +1593,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "IM98RX",
+  "Localidad": "Játiva",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Játiva",
   "Estado": "Activo"
@@ -1409,6 +1609,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM99TQ",
+  "Localidad": "Segart",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Valencia",
   "Estado": "Activo"
@@ -1423,6 +1625,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "",
   "Locator": "IM99NJ",
+  "Localidad": "Buñol",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Oeste de Valencia",
   "Estado": "Activo"
@@ -1437,6 +1641,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "IM97NO",
+  "Localidad": "La Unión",
+  "Provincia": "Murcia",
   "Altitud_m": "",
   "Titular": "RC Carthago",
   "Estado": "Activo"
@@ -1451,6 +1657,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "127.3",
   "Locator": "IM97FJ",
+  "Localidad": "Águilas",
+  "Provincia": "Murcia",
   "Altitud_m": "",
   "Titular": "RC Águilas",
   "Estado": "Activo"
@@ -1465,6 +1673,8 @@
   "Canal": "RV54-R3",
   "Subtono_CTCSS": "123.0",
   "Locator": "IM88XR",
+  "Localidad": "Peñas de San Pedro",
+  "Provincia": "Albacete",
   "Altitud_m": "",
   "Titular": "URE Albacete",
   "Estado": "Activo"
@@ -1479,6 +1689,8 @@
   "Canal": "RV55",
   "Subtono_CTCSS": "",
   "Locator": "JM08BU",
+  "Localidad": "Denia",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "RC Denia",
   "Estado": "Activo"
@@ -1493,6 +1705,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "JM19HO",
+  "Localidad": "Palma",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "Unión Radioaficionados Islas Baleares",
   "Estado": "Activo"
@@ -1507,6 +1721,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "JM19KM",
+  "Localidad": "Llucmajor",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Palma",
   "Estado": "Activo"
@@ -1521,6 +1737,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "88.5",
   "Locator": "JM19ON",
+  "Localidad": "Manacor",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Llevant",
   "Estado": "Activo"
@@ -1535,6 +1753,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "",
   "Locator": "JM29BX",
+  "Localidad": "es Mercadal",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Menorca",
   "Estado": "Activo"
@@ -1549,6 +1769,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "173.8",
   "Locator": "JM08PV",
+  "Localidad": "Sant Josep de sa Talaia",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "Subtono 173,8 Hz URE Ibiza",
   "Estado": "Activo"
@@ -1563,6 +1785,8 @@
   "Canal": "RV57",
   "Subtono_CTCSS": "",
   "Locator": "JM19JR",
+  "Localidad": "Alaró",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Palma",
   "Estado": "Activo"
@@ -1577,6 +1801,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "88.5",
   "Locator": "JM19ON",
+  "Localidad": "Manacor",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Llevant",
   "Estado": "Activo"
@@ -1591,6 +1817,8 @@
   "Canal": "RV50-R1",
   "Subtono_CTCSS": "",
   "Locator": "JM19IR",
+  "Localidad": "Bunyola",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "Digigrup",
   "Estado": "Activo"
@@ -1605,6 +1833,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "82.5",
   "Locator": "IM76DT",
+  "Localidad": "Bornos",
+  "Provincia": "Cádiz",
   "Altitud_m": "",
   "Titular": "Andalucia Unida por la Radio (AUR)",
   "Estado": "Activo"
@@ -1619,6 +1849,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM77OX",
+  "Localidad": "Córdoba",
+  "Provincia": "Córdoba",
   "Altitud_m": "",
   "Titular": "URE Córdoba",
   "Estado": "Activo"
@@ -1633,6 +1865,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "82.5",
   "Locator": "IM76QO",
+  "Localidad": "Mijas",
+  "Provincia": "Málaga",
   "Altitud_m": "",
   "Titular": "URE Málaga",
   "Estado": "Activo"
@@ -1647,6 +1881,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "82.5",
   "Locator": "IM76JL",
+  "Localidad": "Casares",
+  "Provincia": "Málaga",
   "Altitud_m": "",
   "Titular": "Subtono 82.5 Hz URE Estepona",
   "Estado": "Activo"
@@ -1661,6 +1897,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IM86OV",
+  "Localidad": "Dalías",
+  "Provincia": "Almería",
   "Altitud_m": "",
   "Titular": "Subtono 100 Hz - Asociación Radioaficionados Poniente Almería",
   "Estado": "Activo"
@@ -1675,6 +1913,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "",
   "Locator": "IM87SF",
+  "Localidad": "Bacares",
+  "Provincia": "Almería",
   "Altitud_m": "",
   "Titular": "URE Cuanca del Almanzora",
   "Estado": "Activo"
@@ -1689,6 +1929,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IM86SU",
+  "Localidad": "Almería",
+  "Provincia": "Almería",
   "Altitud_m": "",
   "Titular": "URE Almería",
   "Estado": "Activo"
@@ -1703,6 +1945,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "",
   "Locator": "IM67OV",
+  "Localidad": "Almonaster la Real",
+  "Provincia": "Huelva",
   "Altitud_m": "",
   "Titular": "URE Huelva",
   "Estado": "Activo"
@@ -1717,6 +1961,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM87HB",
+  "Localidad": "Monachil",
+  "Provincia": "Granada",
   "Altitud_m": "",
   "Titular": "URE Granada",
   "Estado": "Activo"
@@ -1731,6 +1977,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "82.5",
   "Locator": "IM76RW",
+  "Localidad": "Villanueva de la Concepción",
+  "Provincia": "Málaga",
   "Altitud_m": "",
   "Titular": "R.C. Romeo Alfa Charlie",
   "Estado": "Activo"
@@ -1745,6 +1993,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IM77AJ",
+  "Localidad": "Sevilla",
+  "Provincia": "Sevilla",
   "Altitud_m": "",
   "Titular": "R.C. Sevilla",
   "Estado": "Activo"
@@ -1759,6 +2009,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM77EU",
+  "Localidad": "Constantina",
+  "Provincia": "Sevilla",
   "Altitud_m": "",
   "Titular": "Subtono 77.0 Hz R.C. Sevilla",
   "Estado": "Activo"
@@ -1773,6 +2025,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "IM87ON",
+  "Localidad": "Baza",
+  "Provincia": "Granada",
   "Altitud_m": "",
   "Titular": "URE Baza",
   "Estado": "Activo"
@@ -1787,6 +2041,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IM87CP",
+  "Localidad": "Los Villares",
+  "Provincia": "Jaén",
   "Altitud_m": "",
   "Titular": "URE Jaén",
   "Estado": "Activo"
@@ -1801,6 +2057,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM76AT",
+  "Localidad": "Jerez de la Frontera",
+  "Provincia": "Cádiz",
   "Altitud_m": "",
   "Titular": "30 W - Antena omnidireccional - URE San Fernando",
   "Estado": "Activo"
@@ -1815,6 +2073,8 @@
   "Canal": "RV48 - R0",
   "Subtono_CTCSS": "",
   "Locator": "IL39FC",
+  "Localidad": "Teguise",
+  "Provincia": "Las Palmas",
   "Altitud_m": "",
   "Titular": "URE Arrecife",
   "Estado": "Activo"
@@ -1829,6 +2089,8 @@
   "Canal": "RV56 - R4",
   "Subtono_CTCSS": "",
   "Locator": "IL07XR",
+  "Localidad": "Frontera",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE Aridane",
   "Estado": "Activo"
@@ -1843,6 +2105,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "",
   "Locator": "IL28HD",
+  "Localidad": "Las Palmas de Gran Canaria",
+  "Provincia": "Las Palmas",
   "Altitud_m": "",
   "Titular": "URE Las Palmas",
   "Estado": "Activo"
@@ -1857,6 +2121,8 @@
   "Canal": "RV50 - R1",
   "Subtono_CTCSS": "",
   "Locator": "IL27FW",
+  "Localidad": "San Bartolomé de Tirajana",
+  "Provincia": "Las Palmas",
   "Altitud_m": "",
   "Titular": "URE Las Palmas",
   "Estado": "Activo"
@@ -1871,6 +2137,8 @@
   "Canal": "RV54 - R3",
   "Subtono_CTCSS": "",
   "Locator": "IL38BM",
+  "Localidad": "Puerto del Rosario",
+  "Provincia": "Las Palmas",
   "Altitud_m": "",
   "Titular": "URE Fuerteventura",
   "Estado": "Activo"
@@ -1885,6 +2153,8 @@
   "Canal": "RV60 - R6",
   "Subtono_CTCSS": "",
   "Locator": "IL18UM",
+  "Localidad": "San Cristóbal de La Laguna",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE S.C. Tenerife - La Laguna",
   "Estado": "Activo"
@@ -1899,6 +2169,8 @@
   "Canal": "RV52 - R2",
   "Subtono_CTCSS": "",
   "Locator": "IL18CP",
+  "Localidad": "Breña Alta",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE S.C. La Palma",
   "Estado": "Activo"
@@ -1913,6 +2185,8 @@
   "Canal": "RV58 - R5",
   "Subtono_CTCSS": "",
   "Locator": "IL18JC",
+  "Localidad": "San Sebastián de la Gomera",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE La Gomera",
   "Estado": "Activo"
@@ -1927,6 +2201,8 @@
   "Canal": "RV62 - R7",
   "Subtono_CTCSS": "",
   "Locator": "IM85MH",
+  "Localidad": "Melilla",
+  "Provincia": "Melilla",
   "Altitud_m": "",
   "Titular": "URE Melilla",
   "Estado": "Activo"
@@ -1941,6 +2217,8 @@
   "Canal": "RH7",
   "Subtono_CTCSS": "",
   "Locator": "IN70DI",
+  "Localidad": "Candelario",
+  "Provincia": "Salamanca",
   "Altitud_m": "",
   "Titular": "Sierra de Bejar - La Covatilla Grupo Radiopaquete Salamanca",
   "Estado": "Activo"
@@ -1955,6 +2233,8 @@
   "Canal": "RS20",
   "Subtono_CTCSS": "",
   "Locator": "IN70WR",
+  "Localidad": "Los Molinos",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "4 W potencia - URE Sierra de Guadarrama",
   "Estado": "Activo"
@@ -1969,6 +2249,8 @@
   "Canal": "RS4",
   "Subtono_CTCSS": "",
   "Locator": "IM99TQ",
+  "Localidad": "Segart",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Valencia",
   "Estado": "Activo"
@@ -1983,6 +2265,8 @@
   "Canal": "RS20",
   "Subtono_CTCSS": "",
   "Locator": "JM08BU",
+  "Localidad": "Denia",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "RC Denia",
   "Estado": "Activo"
@@ -1997,6 +2281,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN11BK",
+  "Localidad": "Sant Cugat del Vallès",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "(Montaña del Tibidabo,",
   "Estado": "Activo"
@@ -2011,6 +2297,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN73AL",
+  "Localidad": "Illas",
+  "Provincia": "Asturias",
   "Altitud_m": "",
   "Titular": "URE CT Asturias 10W - Antena: 5/8 Omni (3dBd)",
   "Estado": "Activo"
@@ -2025,6 +2313,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80FK",
+  "Localidad": "Coslada",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "Radio Club Henares",
   "Estado": "Activo"
@@ -2039,6 +2329,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80WC",
+  "Localidad": "Cuenca",
+  "Provincia": "Cuenca",
   "Altitud_m": "",
   "Titular": "URE Cuenca 5W + vertical",
   "Estado": "Activo"
@@ -2053,6 +2345,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN52PF",
+  "Localidad": "Vigo",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "URE Vigo",
   "Estado": "Activo"
@@ -2067,6 +2361,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN73AL",
+  "Localidad": "Illas",
+  "Provincia": "Asturias",
   "Altitud_m": "",
   "Titular": "Antena: HO-Loop URE Asturias",
   "Estado": "Activo"
@@ -2081,6 +2377,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80WC",
+  "Localidad": "Cuenca",
+  "Provincia": "Cuenca",
   "Altitud_m": "",
   "Titular": "URE Cuenca 5W + vertical",
   "Estado": "Activo"
@@ -2095,6 +2393,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM19NL",
+  "Localidad": "Felanitx",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Manacor 5W + omni horizontal",
   "Estado": "Activo"
@@ -2109,6 +2409,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM76QO",
+  "Localidad": "Mijas",
+  "Provincia": "Málaga",
   "Altitud_m": "",
   "Titular": "URE Málaga 15W + omni horizontal",
   "Estado": "Activo"
@@ -2123,6 +2425,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IL18SJ",
+  "Localidad": "Santa Úrsula",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE La Palma",
   "Estado": "Activo"
@@ -2137,6 +2441,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN73AL",
+  "Localidad": "Illas",
+  "Provincia": "Asturias",
   "Altitud_m": "",
   "Titular": "URE Asturias",
   "Estado": "Activo"
@@ -2151,6 +2457,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN53RE",
+  "Localidad": "A Laracha",
+  "Provincia": "La Coruña",
   "Altitud_m": "",
   "Titular": "URE Coruña - 25W + omni",
   "Estado": "Activo"
@@ -2165,6 +2473,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM76QO",
+  "Localidad": "Mijas",
+  "Provincia": "Málaga",
   "Altitud_m": "",
   "Titular": "URE Málaga - 15W + 2xloop horizontal",
   "Estado": "Activo"
@@ -2179,6 +2489,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM09TA",
+  "Localidad": "Santa Eulària des Riu",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Ibiza - 10W + omni",
   "Estado": "Activo"
@@ -2193,6 +2505,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IL18UL",
+  "Localidad": "San Cristóbal de La Laguna",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "625",
   "Titular": "URVAG - 10W + omni - Altitud 625 m.",
   "Estado": "Activo"
@@ -2207,6 +2521,8 @@
   "Canal": "RF90",
   "Subtono_CTCSS": "88.5",
   "Locator": "JN02WH",
+  "Localidad": "Bagà",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "AMIRED",
   "Estado": "Activo"
@@ -2221,6 +2537,8 @@
   "Canal": "RF95",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN70WR",
+  "Localidad": "Los Molinos",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "Subtono: 88,5 Hz - URE Sierra de Guadarrama",
   "Estado": "Activo"
@@ -2235,6 +2553,8 @@
   "Canal": "RF81",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM77OX",
+  "Localidad": "Córdoba",
+  "Provincia": "Córdoba",
   "Altitud_m": "",
   "Titular": "URE Córdoba",
   "Estado": "Activo"
@@ -2249,6 +2569,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN53VL",
+  "Localidad": "Ferrol",
+  "Provincia": "La Coruña",
   "Altitud_m": "",
   "Titular": "URE El Ferrol",
   "Estado": "Activo"
@@ -2263,6 +2585,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN71QX",
+  "Localidad": "Autilla del Pino",
+  "Provincia": "Palencia",
   "Altitud_m": "",
   "Titular": "Asociación Palentina de Radioaficionados",
   "Estado": "Activo"
@@ -2277,6 +2601,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN62BO",
+  "Localidad": "Chantada",
+  "Provincia": "Lugo",
   "Altitud_m": "",
   "Titular": "R.C. Lugo",
   "Estado": "Activo"
@@ -2291,6 +2617,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN83AJ",
+  "Localidad": "Piélagos",
+  "Provincia": "Cantabria",
   "Altitud_m": "",
   "Titular": "R.C. Radioaficionados Montañeses",
   "Estado": "Activo"
@@ -2305,6 +2633,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN73TA",
+  "Localidad": "Hermandad de Campoo de Suso",
+  "Provincia": "Cantabria",
   "Altitud_m": "",
   "Titular": "R.C. Radioaficionados Montañeses",
   "Estado": "Activo"
@@ -2319,6 +2649,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN70EX",
+  "Localidad": "Salamanca",
+  "Provincia": "Salamanca",
   "Altitud_m": "",
   "Titular": "Grupo Radiopaquete Salamanca",
   "Estado": "Activo"
@@ -2333,6 +2665,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN63AK",
+  "Localidad": "As Pontes de García Rodríguez",
+  "Provincia": "La Coruña",
   "Altitud_m": "",
   "Titular": "RC Fene",
   "Estado": "Activo"
@@ -2347,6 +2681,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN53XH",
+  "Localidad": "Monfero",
+  "Provincia": "La Coruña",
   "Altitud_m": "",
   "Titular": "URE A Coruña",
   "Estado": "Activo"
@@ -2361,6 +2697,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN72EU",
+  "Localidad": "La Pola de Gordón",
+  "Provincia": "León",
   "Altitud_m": "",
   "Titular": "URE León",
   "Estado": "Activo"
@@ -2375,6 +2713,8 @@
   "Canal": "",
   "Subtono_CTCSS": "71.9",
   "Locator": "IN70PP",
+  "Localidad": "Ávila",
+  "Provincia": "Ávila",
   "Altitud_m": "",
   "Titular": "Club de Radioaficionados Abulenses",
   "Estado": "Activo"
@@ -2389,6 +2729,8 @@
   "Canal": "",
   "Subtono_CTCSS": "100.0",
   "Locator": "IN63SD",
+  "Localidad": "Cangas del Narcea",
+  "Provincia": "Asturias",
   "Altitud_m": "1174",
   "Titular": "(Alto Acebo 1.174 m.) - URE Narcea",
   "Estado": "Activo"
@@ -2403,6 +2745,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN63QL",
+  "Localidad": "Valdés",
+  "Provincia": "Asturias",
   "Altitud_m": "",
   "Titular": "URE Asturias",
   "Estado": "Activo"
@@ -2417,6 +2761,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN73EK",
+  "Localidad": "Siero",
+  "Provincia": "Asturias",
   "Altitud_m": "",
   "Titular": "URE Asturias",
   "Estado": "Activo"
@@ -2431,6 +2777,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN62EI",
+  "Localidad": "Parada de Sil",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -2445,6 +2793,8 @@
   "Canal": "",
   "Subtono_CTCSS": "71.9",
   "Locator": "IN81UW",
+  "Localidad": "Castilfrío de la Sierra",
+  "Provincia": "Soria",
   "Altitud_m": "",
   "Titular": "URE Soria",
   "Estado": "Activo"
@@ -2459,6 +2809,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN62RJ",
+  "Localidad": "Castrillo de Cabrera",
+  "Provincia": "León",
   "Altitud_m": "",
   "Titular": "URE El Bierzo",
   "Estado": "Activo"
@@ -2473,6 +2825,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN52PO",
+  "Localidad": "Caldas de Reis",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "RC Fene",
   "Estado": "Activo"
@@ -2487,6 +2841,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IN52QJ",
+  "Localidad": "Pontevedra",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "URE Rías Baixas",
   "Estado": "Activo"
@@ -2501,6 +2857,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN71PP",
+  "Localidad": "Valladolid",
+  "Provincia": "Valladolid",
   "Altitud_m": "",
   "Titular": "URE Valladolid",
   "Estado": "Activo"
@@ -2515,6 +2873,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN82MQ",
+  "Localidad": "Miranda de Ebro",
+  "Provincia": "Burgos",
   "Altitud_m": "",
   "Titular": "URE Miranda de Ebro",
   "Estado": "Activo"
@@ -2529,6 +2889,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN73OJ",
+  "Localidad": "Llanes",
+  "Provincia": "Asturias",
   "Altitud_m": "",
   "Titular": "CT URE Asturias",
   "Estado": "Activo"
@@ -2543,6 +2905,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN70DW",
+  "Localidad": "Aldeatejada",
+  "Provincia": "Salamanca",
   "Altitud_m": "",
   "Titular": "URE Salamanca",
   "Estado": "Activo"
@@ -2557,6 +2921,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN61GV",
+  "Localidad": "Oímbra",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "Comunicaciones Digitales de Galicia",
   "Estado": "Activo"
@@ -2571,6 +2937,8 @@
   "Canal": "",
   "Subtono_CTCSS": "131.8",
   "Locator": "IN82EH",
+  "Localidad": "Cardeñajimeno",
+  "Provincia": "Burgos",
   "Altitud_m": "",
   "Titular": "Burgos HAM Radio",
   "Estado": "Activo"
@@ -2585,6 +2953,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN52TQ",
+  "Localidad": "A Estrada",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "Radio Club Estrada - EA1RKE",
   "Estado": "Activo"
@@ -2599,6 +2969,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN73CH",
+  "Localidad": "Oviedo",
+  "Provincia": "Asturias",
   "Altitud_m": "",
   "Titular": "CTCA URE Asturias",
   "Estado": "Activo"
@@ -2613,6 +2985,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN72JU",
+  "Localidad": "Boñar",
+  "Provincia": "León",
   "Altitud_m": "",
   "Titular": "URE León",
   "Estado": "Activo"
@@ -2627,6 +3001,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN52PO",
+  "Localidad": "Caldas de Reis",
+  "Provincia": "Pontevedra",
   "Altitud_m": "",
   "Titular": "Radio Club Fene (EA1RKF)",
   "Estado": "Activo"
@@ -2641,6 +3017,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN62EI",
+  "Localidad": "Parada de Sil",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -2655,6 +3033,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN62IG",
+  "Localidad": "A Pobra de Trives",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -2669,6 +3049,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN62CI",
+  "Localidad": "O Pereiro de Aguiar",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -2683,6 +3065,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN62CI",
+  "Localidad": "O Pereiro de Aguiar",
+  "Provincia": "Ourense",
   "Altitud_m": "",
   "Titular": "URE Ourense",
   "Estado": "Activo"
@@ -2697,6 +3081,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN72FN",
+  "Localidad": "León",
+  "Provincia": "León",
   "Altitud_m": "",
   "Titular": "URE León",
   "Estado": "Activo"
@@ -2711,6 +3097,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN83ND",
+  "Localidad": "Ceberio",
+  "Provincia": "Vizcaya",
   "Altitud_m": "",
   "Titular": "R.C. Unzueta de Laudio",
   "Estado": "Activo"
@@ -2725,6 +3113,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IN83RF",
+  "Localidad": "Mallabia",
+  "Provincia": "Vizcaya",
   "Altitud_m": "",
   "Titular": "URE Vizcaya",
   "Estado": "Activo"
@@ -2739,6 +3129,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN93BH",
+  "Localidad": "Oyarzun",
+  "Provincia": "Guipúzcoa",
   "Altitud_m": "",
   "Titular": "URE San Sebastián",
   "Estado": "Activo"
@@ -2753,6 +3145,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN91SR",
+  "Localidad": "Alcubierre",
+  "Provincia": "Huesca",
   "Altitud_m": "",
   "Titular": "URE Zaragoza",
   "Estado": "Activo"
@@ -2767,6 +3161,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN91NP",
+  "Localidad": "Zaragoza",
+  "Provincia": "Zaragoza",
   "Altitud_m": "",
   "Titular": "URE Zaragoza",
   "Estado": "Activo"
@@ -2781,6 +3177,8 @@
   "Canal": "",
   "Subtono_CTCSS": "71.9",
   "Locator": "IN90LC",
+  "Localidad": "Camarena de la Sierra",
+  "Provincia": "Teruel",
   "Altitud_m": "",
   "Titular": "Subtono 71,9 Hz URE Teruel",
   "Estado": "Activo"
@@ -2795,6 +3193,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN83PI",
+  "Localidad": "Busturia",
+  "Provincia": "Vizcaya",
   "Altitud_m": "",
   "Titular": "As. Euskobite Elkarte",
   "Estado": "Activo"
@@ -2809,6 +3209,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN83MF",
+  "Localidad": "Alonsótegui",
+  "Provincia": "Vizcaya",
   "Altitud_m": "",
   "Titular": "As. Euskobyte Elkarte",
   "Estado": "Activo"
@@ -2823,6 +3225,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN82QU",
+  "Localidad": "Vitoria",
+  "Provincia": "Álava",
   "Altitud_m": "",
   "Titular": "RC Foronda",
   "Estado": "Activo"
@@ -2837,6 +3241,8 @@
   "Canal": "",
   "Subtono_CTCSS": "123.0",
   "Locator": "JN01EM",
+  "Localidad": "Fraga",
+  "Provincia": "Huesca",
   "Altitud_m": "",
   "Titular": "RadioClub Fragatí",
   "Estado": "Activo"
@@ -2851,6 +3257,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN91NP",
+  "Localidad": "Zaragoza",
+  "Provincia": "Zaragoza",
   "Altitud_m": "",
   "Titular": "URE Zaragoza",
   "Estado": "Activo"
@@ -2865,6 +3273,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "JN01VO",
+  "Localidad": "el Bruc",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "AMIRED",
   "Estado": "Activo"
@@ -2879,6 +3289,8 @@
   "Canal": "",
   "Subtono_CTCSS": "110.9",
   "Locator": "JN11AQ",
+  "Localidad": "Sant Llorenç Savall",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "R.C. Castellar",
   "Estado": "Activo"
@@ -2893,6 +3305,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN11BN",
+  "Localidad": "Sabadell",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "Radio Club Sabadell",
   "Estado": "Activo"
@@ -2907,6 +3321,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN01SU",
+  "Localidad": "Pinós",
+  "Provincia": "Lérida",
   "Altitud_m": "",
   "Titular": "Asociación de Radioaficionados Solsonés",
   "Estado": "Activo"
@@ -2921,6 +3337,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "JN00ET",
+  "Localidad": "Roquetes",
+  "Provincia": "Tarragona",
   "Altitud_m": "",
   "Titular": "AMIRED",
   "Estado": "Activo"
@@ -2935,6 +3353,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "JN02WH",
+  "Localidad": "Bagà",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "AMIRED",
   "Estado": "Activo"
@@ -2949,6 +3369,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "JN11EW",
+  "Localidad": "Vilanova de Sau",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "URE Osona",
   "Estado": "Activo"
@@ -2963,6 +3385,8 @@
   "Canal": "",
   "Subtono_CTCSS": "114.8",
   "Locator": "JN11BJ",
+  "Localidad": "Barcelona",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "URE Barcelona",
   "Estado": "Activo"
@@ -2977,6 +3401,8 @@
   "Canal": "",
   "Subtono_CTCSS": "123.0",
   "Locator": "JN11BI",
+  "Localidad": "l'Hospitalet de Llobregat",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "R.C. Quijotes Internacionales",
   "Estado": "Activo"
@@ -2991,6 +3417,8 @@
   "Canal": "",
   "Subtono_CTCSS": "107.2",
   "Locator": "JN12LG",
+  "Localidad": "Figueres",
+  "Provincia": "Gerona",
   "Altitud_m": "",
   "Titular": "Sección URE Alt Empordá",
   "Estado": "Activo"
@@ -3005,6 +3433,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN11JP",
+  "Localidad": "Malgrat de Mar",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "URE La Selva",
   "Estado": "Activo"
@@ -3019,6 +3449,8 @@
   "Canal": "",
   "Subtono_CTCSS": "79.7",
   "Locator": "JN11CK",
+  "Localidad": "Barcelona",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "URE Badalona",
   "Estado": "Activo"
@@ -3033,6 +3465,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN02JA",
+  "Localidad": "Àger",
+  "Provincia": "Lérida",
   "Altitud_m": "",
   "Titular": "R.C. Lleida",
   "Estado": "Activo"
@@ -3047,6 +3481,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JN11MU",
+  "Localidad": "Calonge i Sant Antoni",
+  "Provincia": "Gerona",
   "Altitud_m": "",
   "Titular": "URE Baix Empordá",
   "Estado": "Activo"
@@ -3061,6 +3497,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "JN02VC",
+  "Localidad": "Capolat",
+  "Provincia": "Barcelona",
   "Altitud_m": "",
   "Titular": "Associació de Radioaficionats Club La Baells",
   "Estado": "Activo"
@@ -3075,6 +3513,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM89EF",
+  "Localidad": "Villarrubia de los Ojos",
+  "Provincia": "Ciudad Real",
   "Altitud_m": "",
   "Titular": "Subtono 77.0 Hz URE Ciudad Real",
   "Estado": "Activo"
@@ -3089,6 +3529,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80CH",
+  "Localidad": "Leganés",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Leganés",
   "Estado": "Activo"
@@ -3103,6 +3545,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN90CE",
+  "Localidad": "Valdemoro-Sierra",
+  "Provincia": "Cuenca",
   "Altitud_m": "",
   "Titular": "URE Cuenca",
   "Estado": "Activo"
@@ -3117,6 +3561,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN79VA",
+  "Localidad": "",
+  "Provincia": "",
   "Altitud_m": "",
   "Titular": "URE Ciudad Real",
   "Estado": "Activo"
@@ -3131,6 +3577,8 @@
   "Canal": "",
   "Subtono_CTCSS": "67.0",
   "Locator": "IN80HK",
+  "Localidad": "Torres de la Alameda",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "Sección URE Jarama",
   "Estado": "Activo"
@@ -3145,6 +3593,8 @@
   "Canal": "",
   "Subtono_CTCSS": "82.5",
   "Locator": "IN80FK",
+  "Localidad": "Coslada",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "Radio Club Henares",
   "Estado": "Activo"
@@ -3159,6 +3609,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80AS",
+  "Localidad": "Manzanares el Real",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Sección Local de Madrid",
   "Estado": "Activo"
@@ -3173,6 +3625,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM69WF",
+  "Localidad": "Montánchez",
+  "Provincia": "Cáceres",
   "Altitud_m": "",
   "Titular": "RC Francisco de Orellana",
   "Estado": "Activo"
@@ -3187,6 +3641,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM79GA",
+  "Localidad": "Navalvillar de Pela",
+  "Provincia": "Badajoz",
   "Altitud_m": "",
   "Titular": "RC Francisco de Orellana",
   "Estado": "Activo"
@@ -3201,6 +3657,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80WC",
+  "Localidad": "Cuenca",
+  "Provincia": "Cuenca",
   "Altitud_m": "",
   "Titular": "URE Cuenca",
   "Estado": "Activo"
@@ -3215,6 +3673,8 @@
   "Canal": "",
   "Subtono_CTCSS": "67.0",
   "Locator": "IN70PD",
+  "Localidad": "El Real de San Vicente",
+  "Provincia": "Toledo",
   "Altitud_m": "",
   "Titular": "URE Talavera de la Reina",
   "Estado": "Activo"
@@ -3229,6 +3689,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN70WR",
+  "Localidad": "Los Molinos",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Sierra de Guadarrama",
   "Estado": "Activo"
@@ -3243,6 +3705,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM79XU",
+  "Localidad": "Toledo",
+  "Provincia": "Toledo",
   "Altitud_m": "",
   "Titular": "URE Toledo",
   "Estado": "Activo"
@@ -3257,6 +3721,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80EV",
+  "Localidad": "Lozoyuela-Navas-Sieteiglesias",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Alcorcón",
   "Estado": "Activo"
@@ -3271,6 +3737,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM79DR",
+  "Localidad": "Romangordo",
+  "Provincia": "Cáceres",
   "Altitud_m": "",
   "Titular": "URE Alcorcón",
   "Estado": "Activo"
@@ -3285,6 +3753,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80WC",
+  "Localidad": "Cuenca",
+  "Provincia": "Cuenca",
   "Altitud_m": "",
   "Titular": "URE Cuenca",
   "Estado": "Activo"
@@ -3299,6 +3769,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN80DH",
+  "Localidad": "Getafe",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Alcorcón",
   "Estado": "Activo"
@@ -3313,6 +3785,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN70WR",
+  "Localidad": "Los Molinos",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Sierra de Guadarrama",
   "Estado": "Activo"
@@ -3327,6 +3801,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN70WR",
+  "Localidad": "Los Molinos",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Sierra de Guadarrama",
   "Estado": "Activo"
@@ -3341,6 +3817,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN70WR",
+  "Localidad": "Los Molinos",
+  "Provincia": "Madrid",
   "Altitud_m": "",
   "Titular": "URE Sierra de Guadarrama",
   "Estado": "Activo"
@@ -3355,6 +3833,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM68SU",
+  "Localidad": "Arroyo de San Serván",
+  "Provincia": "Badajoz",
   "Altitud_m": "",
   "Titular": "URE Mérida",
   "Estado": "Activo"
@@ -3369,6 +3849,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM88TP",
+  "Localidad": "Peñascosa",
+  "Provincia": "Albacete",
   "Altitud_m": "",
   "Titular": "Unión de Radioaficionados de Albacete",
   "Estado": "Activo"
@@ -3383,6 +3865,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM08BU",
+  "Localidad": "Denia",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "R.C. Montgó",
   "Estado": "Activo"
@@ -3397,6 +3881,8 @@
   "Canal": "",
   "Subtono_CTCSS": "79.7",
   "Locator": "IM98WR",
+  "Localidad": "Benigembla",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "URE Marina Baixa",
   "Estado": "Activo"
@@ -3411,6 +3897,8 @@
   "Canal": "R720 - R84",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM98OL",
+  "Localidad": "Elda",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "URE Elda",
   "Estado": "Activo"
@@ -3425,6 +3913,8 @@
   "Canal": "",
   "Subtono_CTCSS": "114.8",
   "Locator": "IM98SI",
+  "Localidad": "Alicante",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "URE Alicante",
   "Estado": "Activo"
@@ -3439,6 +3929,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM99TQ",
+  "Localidad": "Segart",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Valencia",
   "Estado": "Activo"
@@ -3453,6 +3945,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM97FU",
+  "Localidad": "Totana",
+  "Provincia": "Murcia",
   "Altitud_m": "",
   "Titular": "URE Murcia",
   "Estado": "Activo"
@@ -3467,6 +3961,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM98WR",
+  "Localidad": "Benigembla",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "RC Montgó",
   "Estado": "Activo"
@@ -3481,6 +3977,8 @@
   "Canal": "",
   "Subtono_CTCSS": "71.9",
   "Locator": "JN00BO",
+  "Localidad": "Vallibona",
+  "Provincia": "Castellón",
   "Altitud_m": "",
   "Titular": "URE Maestrazgo",
   "Estado": "Activo"
@@ -3495,6 +3993,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IN98WM",
+  "Localidad": "Ciral",
+  "Provincia": "Orne",
   "Altitud_m": "",
   "Titular": "URE Benidorm-Marina Baixa",
   "Estado": "Activo"
@@ -3509,6 +4009,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM08BT",
+  "Localidad": "Denia",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "RC Montgó",
   "Estado": "Activo"
@@ -3523,6 +4025,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM99NJ",
+  "Localidad": "Buñol",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Oeste de Valencia",
   "Estado": "Activo"
@@ -3537,6 +4041,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM98TK",
+  "Localidad": "El Campello",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "Radioclub El Campello - EA5RCK",
   "Estado": "Activo"
@@ -3551,6 +4057,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM98RJ",
+  "Localidad": "San Vicente del Raspeig",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "URE San Vicente del Raspeig",
   "Estado": "Activo"
@@ -3565,6 +4073,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM99TQ",
+  "Localidad": "Segart",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Valencia",
   "Estado": "Activo"
@@ -3579,6 +4089,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM99TQ",
+  "Localidad": "Segart",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Valencia",
   "Estado": "Activo"
@@ -3593,6 +4105,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM99TQ",
+  "Localidad": "Segart",
+  "Provincia": "Valencia",
   "Altitud_m": "",
   "Titular": "URE Valencia",
   "Estado": "Activo"
@@ -3607,6 +4121,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM08BU",
+  "Localidad": "Denia",
+  "Provincia": "Alicante",
   "Altitud_m": "",
   "Titular": "RC Denia",
   "Estado": "Activo"
@@ -3621,6 +4137,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM19LM",
+  "Localidad": "Llucmajor",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Pla de Mallorca",
   "Estado": "Activo"
@@ -3635,6 +4153,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM19OK",
+  "Localidad": "Felanitx",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Pla de Mallorca",
   "Estado": "Activo"
@@ -3649,6 +4169,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "JM19KM",
+  "Localidad": "Llucmajor",
+  "Provincia": "Islas Baleares",
   "Altitud_m": "",
   "Titular": "URE Pla de Mallorca",
   "Estado": "Activo"
@@ -3663,6 +4185,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM77OX",
+  "Localidad": "Córdoba",
+  "Provincia": "Córdoba",
   "Altitud_m": "",
   "Titular": "URE Córdoba",
   "Estado": "Activo"
@@ -3677,6 +4201,8 @@
   "Canal": "",
   "Subtono_CTCSS": "82.5",
   "Locator": "IM76QO",
+  "Localidad": "Mijas",
+  "Provincia": "Málaga",
   "Altitud_m": "",
   "Titular": "URE Málaga",
   "Estado": "Activo"
@@ -3691,6 +4217,8 @@
   "Canal": "",
   "Subtono_CTCSS": "71.9",
   "Locator": "IM87FR",
+  "Localidad": "Cambil",
+  "Provincia": "Jaén",
   "Altitud_m": "",
   "Titular": "URE Jaen",
   "Estado": "Activo"
@@ -3705,6 +4233,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM77OX",
+  "Localidad": "Córdoba",
+  "Provincia": "Córdoba",
   "Altitud_m": "",
   "Titular": "URE Córdoba",
   "Estado": "Activo"
@@ -3719,6 +4249,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM87HB",
+  "Localidad": "Monachil",
+  "Provincia": "Granada",
   "Altitud_m": "",
   "Titular": "URE Granada",
   "Estado": "Activo"
@@ -3733,6 +4265,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM77EU",
+  "Localidad": "Constantina",
+  "Provincia": "Sevilla",
   "Altitud_m": "",
   "Titular": "Radio Club Sevilla",
   "Estado": "Activo"
@@ -3747,6 +4281,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM76AT",
+  "Localidad": "Jerez de la Frontera",
+  "Provincia": "Cádiz",
   "Altitud_m": "",
   "Titular": "URE San Fernando",
   "Estado": "Activo"
@@ -3761,6 +4297,8 @@
   "Canal": "",
   "Subtono_CTCSS": "77.0",
   "Locator": "IM66VM",
+  "Localidad": "Puerto Real",
+  "Provincia": "Cádiz",
   "Altitud_m": "",
   "Titular": "URE San Fernando",
   "Estado": "Activo"
@@ -3775,6 +4313,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM86OV",
+  "Localidad": "Dalías",
+  "Provincia": "Almería",
   "Altitud_m": "",
   "Titular": "Asociación Radioaficionados Poniente Almería",
   "Estado": "Activo"
@@ -3789,6 +4329,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM78CB",
+  "Localidad": "Guadalcanal",
+  "Provincia": "Sevilla",
   "Altitud_m": "",
   "Titular": "URE Sevilla",
   "Estado": "Activo"
@@ -3803,6 +4345,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM77OW",
+  "Localidad": "Córdoba",
+  "Provincia": "Córdoba",
   "Altitud_m": "",
   "Titular": "URE Córdoba",
   "Estado": "Activo"
@@ -3817,6 +4361,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM87ED",
+  "Localidad": "Armilla",
+  "Provincia": "Granada",
   "Altitud_m": "",
   "Titular": "URE Granada",
   "Estado": "Activo"
@@ -3831,6 +4377,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM86OS",
+  "Localidad": "El Ejido",
+  "Provincia": "Almería",
   "Altitud_m": "",
   "Titular": "Asociación Radioaficionados Poniente Almería",
   "Estado": "Activo"
@@ -3845,6 +4393,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM86SU",
+  "Localidad": "Almería",
+  "Provincia": "Almería",
   "Altitud_m": "",
   "Titular": "URE Almería",
   "Estado": "Activo"
@@ -3859,6 +4409,8 @@
   "Canal": "",
   "Subtono_CTCSS": "88.5",
   "Locator": "IM77AJ",
+  "Localidad": "Sevilla",
+  "Provincia": "Sevilla",
   "Altitud_m": "",
   "Titular": "URE Sevilla",
   "Estado": "Activo"
@@ -3873,6 +4425,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM76AT",
+  "Localidad": "Jerez de la Frontera",
+  "Provincia": "Cádiz",
   "Altitud_m": "",
   "Titular": "URE San Fernando",
   "Estado": "Activo"
@@ -3887,6 +4441,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM67XI",
+  "Localidad": "Mairena del Aljarafe",
+  "Provincia": "Sevilla",
   "Altitud_m": "",
   "Titular": "URE Sevilla",
   "Estado": "Activo"
@@ -3901,6 +4457,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IM66WM",
+  "Localidad": "Puerto Real",
+  "Provincia": "Cádiz",
   "Altitud_m": "",
   "Titular": "URE San Fernando",
   "Estado": "Activo"
@@ -3915,6 +4473,8 @@
   "Canal": "",
   "Subtono_CTCSS": "79.7",
   "Locator": "IL18CP",
+  "Localidad": "Breña Alta",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "Unión Radioaficionados Aridane",
   "Estado": "Activo"
@@ -3929,6 +4489,8 @@
   "Canal": "",
   "Subtono_CTCSS": "79.7",
   "Locator": "IL28ED",
+  "Localidad": "Santa María de Guía de Gran Canaria",
+  "Provincia": "Las Palmas",
   "Altitud_m": "",
   "Titular": "URE Las Palmas",
   "Estado": "Activo"
@@ -3943,6 +4505,8 @@
   "Canal": "",
   "Subtono_CTCSS": "79.7",
   "Locator": "IL18SI",
+  "Localidad": "Arafo",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE Valle de la Orotava",
   "Estado": "Activo"
@@ -3957,6 +4521,8 @@
   "Canal": "",
   "Subtono_CTCSS": "79.7",
   "Locator": "IL18QJ",
+  "Localidad": "San Juan de la Rambla",
+  "Provincia": "Santa Cruz de Tenerife",
   "Altitud_m": "",
   "Titular": "URE Valle de la Orotava",
   "Estado": "Activo"
@@ -3971,6 +4537,8 @@
   "Canal": "",
   "Subtono_CTCSS": "",
   "Locator": "IL27FX",
+  "Localidad": "Valsequillo de Gran Canaria",
+  "Provincia": "Las Palmas",
   "Altitud_m": "",
   "Titular": "RC Tuhoco de Velhoco",
   "Estado": "Activo"
@@ -3985,6 +4553,8 @@
   "Canal": "",
   "Subtono_CTCSS": "82.5",
   "Locator": "IM75IV",
+  "Localidad": "Ceuta",
+  "Provincia": "Ceuta",
   "Altitud_m": "",
   "Titular": "URE Sección Ceuta",
   "Estado": "Activo"
