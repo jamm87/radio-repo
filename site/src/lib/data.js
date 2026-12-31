@@ -177,6 +177,8 @@ export function loadRepeaters(repoRoot) {
       canal: r.Canal || "",
       ctcss: r.Subtono_CTCSS || "",
       loc: r.Locator || "",
+      mun: r.Localidad || "",
+      prov: r.Provincia || "",
       alt: r.Altitud_m === "" || r.Altitud_m == null ? null : Number(r.Altitud_m),
       titular: r.Titular || "",
       estado: r.Estado || "",
