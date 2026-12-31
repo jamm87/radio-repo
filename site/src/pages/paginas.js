@@ -155,7 +155,7 @@ function explorerShell({ id, searchPlaceholder, selects, chips, columns, footerN
   const head = columns
     .map(
       (c) =>
-        `<th data-sort="${escapeHtml(c.field)}" aria-sort="none" scope="col" title="Ordenar por ${escapeHtml(c.label)}">${escapeHtml(c.label)}</th>`
+        `<th data-sort="${escapeHtml(c.field)}" aria-sort="none" scope="col"><button class="datatable__sort" type="button" data-sort-btn="${escapeHtml(c.field)}" title="Ordenar por ${escapeHtml(c.label)}">${escapeHtml(c.label)}<span class="datatable__dir" aria-hidden="true"></span></button></th>`
     )
     .join("");
 
@@ -169,34 +169,49 @@ ${card({
     ${chirp.presets.map((preset) => `<button class="chip" type="button" data-preset="${escapeHtml(preset.id)}">${escapeHtml(preset.label)}</button>`).join("")}
   </div>
   <div class="chips" style="margin-top:calc(var(--theme-line-height-base) * 0.5rem)">
-    <span class="mono-dim">seleccionadas: <strong class="js-selected">0</strong></span>
+    <span class="mono-dim"><strong class="js-selected">0</strong> seleccionadas</span>
     ${actionButton({ hotkey: "▤", label: "Ver CSV", id: "", dataset: {} }).replace('class="sacred-action-button"', 'class="sacred-action-button js-preview"')}
-    ${actionButton({ hotkey: "⬇", label: "Descargar CSV" }).replace('class="sacred-action-button"', 'class="sacred-action-button js-csv"')}
+    ${actionButton({ hotkey: "⬇", label: "Descargar CSV (sel.)" }).replace('class="sacred-action-button"', 'class="sacred-action-button js-csv"')}
   </div>
   <pre class="csv-preview js-csv-preview" aria-live="polite"></pre>`,
 })}`
     : "";
 
   return `<section id="${escapeHtml(id)}">
-  <div class="toolbar">
-    <div class="toolbar__wide">
-      <input class="sacred-input js-search" type="search" placeholder="${escapeHtml(searchPlaceholder)}" aria-label="Buscar" />
+  <div class="explorer-bar" role="search">
+    <div class="explorer-bar__search search-input-wrapper">
+      <label for="search-input" class="visually-hidden">Buscar</label>
+      <input id="search-input" class="sacred-input js-search" type="search" placeholder="${escapeHtml(searchPlaceholder)}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-suggestions" aria-autocomplete="list" />
+      <div id="search-suggestions" class="js-suggestions search-suggestions" role="listbox" aria-label="Sugerencias de búsqueda" style="display: none;"></div>
     </div>
-    ${selects.map((s) => toolbarSelect(s.field, s.label)).join("")}
+    <button class="chip explorer-bar__toggle js-filters-toggle" type="button" aria-expanded="false" aria-controls="explorer-panel">Filtros</button>
+    <div class="explorer-bar__panel" id="explorer-panel">
+      ${selects.map((s) => toolbarSelect(s.field, s.label)).join("")}
+      <div class="chips explorer-bar__chips">
+        ${chips.join("")}
+        <details class="columns js-columns">
+          <summary class="chip">Columnas</summary>
+          <fieldset class="columns__menu js-columns-menu"><legend class="visually-hidden">Columnas visibles</legend></fieldset>
+        </details>
+      </div>
+    </div>
+    <div class="explorer-bar__status">
+      <span class="mono-dim"><strong class="js-count">0</strong> resultados <span class="js-sortnote"></span></span>
+      <div class="js-filter-chips" style="display: none;"></div>
+      <span class="js-status loading" role="status"></span>
+    </div>
+  </div>
+  <p class="visually-hidden js-count-live" role="status" aria-live="polite"></p>
+
+  <div class="js-map" id="map" aria-hidden="true">
+    <div class="map-notice js-map-notice">
+      <p>Los puntos se dibujan sin salir de este sitio. El mapa de fondo se descarga de los servidores de CARTO, que verán tu dirección IP y la zona que consultes.</p>
+      <button class="chip js-map-tiles" type="button">Cargar mapa de fondo</button>
+    </div>
+    <div class="map-canvas js-map-canvas" tabindex="-1"></div>
   </div>
 
-  <div class="chips" style="margin-top:calc(var(--theme-line-height-base) * 0.5rem)">
-    ${chips.join("")}
-  </div>
-
-  <div class="sacred-row-between" style="margin:calc(var(--theme-line-height-base) * 0.5rem) 0">
-    <span class="mono-dim"><strong class="js-count">0</strong> resultados</span>
-    <span class="js-status loading" role="status"></span>
-  </div>
-
-  <div class="js-map" id="map" aria-hidden="true"></div>
-
-  <div class="datatable-wrap">
+  <div class="datatable-wrap" tabindex="-1">
     <table class="datatable">
       <thead>
         <tr>
@@ -208,6 +223,17 @@ ${card({
     </table>
   </div>
 
+  <nav class="explorer-pager chips js-pager" aria-label="Paginación" hidden>
+    <button class="chip" type="button" data-page="first">« Primera</button>
+    <button class="chip" type="button" data-page="prev">‹ Anterior</button>
+    <span class="js-pager-info"></span>
+    <button class="chip" type="button" data-page="next">Siguiente ›</button>
+    <button class="chip" type="button" data-page="last">Última »</button>
+  </nav>
+  <div class="explorer-keys mono-dim">
+    <span>Atajos: <kbd>/</kbd> buscar · <kbd>Esc</kbd> borrar la búsqueda · <kbd>↑</kbd> <kbd>↓</kbd> moverse entre filas · <kbd>Espacio</kbd> marcar</span>
+    <button class="chip js-slash" type="button" aria-pressed="true">Atajo /</button>
+  </div>
   <p class="mono-dim" style="margin-top:calc(var(--theme-line-height-base) * 0.5rem)">${footerNote}</p>
   ${chirpBlock}
 </section>`;
@@ -227,6 +253,7 @@ export function frecuencias({ freq }) {
 
   const chips = [
     '<button class="chip js-verified" type="button" aria-pressed="false">Solo verificadas</button>',
+    '<button class="chip js-notes" type="button" aria-pressed="false">Notas</button>',
     '<button class="chip js-only-selected" type="button" aria-pressed="false">Solo seleccionadas</button>',
     '<button class="chip js-map-toggle" type="button" aria-pressed="false">▤ Mapa</button>',
     '<button class="chip js-reset" type="button">Limpiar filtros</button>',
@@ -378,7 +405,7 @@ export function acerca({ prefix, freq, rep, curso, cambios, arbol }) {
     align: ["", "right", ""],
   });
 
-  return `<p>Radio España reúne en un solo sitio el material de escucha, la documentación de referencia y el temario del examen HAREC que antes vivían repartidos entre el repositorio, un espacio de Notion y hojas de cálculo sueltas.</p>
+  return `<p>Radio España reúne en un solo sitio el material de escucha, la documentación de referencia y el temario del examen HAREC que antes vivían repartidos entre varios documentos y hojas de cálculo sueltas.</p>
 
 <h2 class="md-h2">Qué contiene</h2>
 ${datos}
@@ -404,7 +431,7 @@ ${accordion({
   <li>Curso HAREC: adaptado de <a href="https://eaharec.com" target="_blank" rel="noopener noreferrer">eaharec.com</a>, licencia MIT.</li>
   <li>Sistema de componentes: <a href="https://github.com/internet-development/www-sacred" target="_blank" rel="noopener noreferrer">SRCL</a>, licencia MIT.</li>
   <li>Datos: fuentes públicas citadas en cada conjunto (AIP de ENAIRE, CNAF, URE, plan de bandas IARU).</li>
-  <li>Mapa: tiles de CARTO sobre datos de OpenStreetMap; biblioteca Leaflet.</li>
+  <li>Mapa: biblioteca <a href="https://leafletjs.com" target="_blank" rel="noopener noreferrer">Leaflet</a> (BSD-2-Clause), servida desde este sitio. El mapa de fondo, de CARTO sobre datos de OpenStreetMap, solo se descarga si lo pides.</li>
 </ul>
 
 <h2 class="md-h2">Registro de cambios</h2>

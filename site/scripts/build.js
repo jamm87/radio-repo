@@ -223,13 +223,16 @@ for (const file of ["favicon.svg", "CNAME"]) {
   const source = join(siteRoot, "public", file);
   if (existsSync(source)) cpSync(source, join(dist, file));
 }
+cpSync(join(siteRoot, "public", "vendor"), join(dist, "assets", "vendor"), { recursive: true });
 write(".nojekyll", "");
 
 // Datos que consume el cliente.
 write(
   "data/frecuencias.json",
   JSON.stringify({
-    meta: { ...freq.meta, generado: buildDate },
+    // Solo los campos pensados para el cliente: freq.meta.source nombra la
+    // fuente interna de edicion y no debe llegar al JSON publico.
+    meta: { name: freq.meta.name, description: freq.meta.description, notice: freq.meta.notice, coordsNote: freq.meta.coords_note, generado: buildDate },
     items: freq.items,
     facetas: { c: freq.facetas.categoria, b: freq.facetas.banda, z: freq.facetas.zona, m: freq.facetas.modo },
   })
@@ -255,9 +258,7 @@ emit({
 emit({
   path: "frecuencias/",
   title: "Frecuencias",
-  eyebrow: "Escuchar",
-  lede: `${new Intl.NumberFormat("es-ES").format(freq.resumen.total)} frecuencias publicables de banda aérea, radioafición, PMR446, marítimo, radiodifusión y servicios. Filtra, consulta el mapa y exporta memorias para CHIRP.`,
-  trail: [{ label: "Inicio", path: "" }, { label: "Frecuencias" }],
+  app: true,
   wide: true,
   body: Paginas.frecuencias({ freq }),
   scripts: `<script src="../assets/explorador.js" defer></script>
@@ -267,9 +268,7 @@ emit({
 emit({
   path: "repetidores/",
   title: "Repetidores y balizas",
-  eyebrow: "Escuchar",
-  lede: `Listado nacional de la URE: ${rep.resumen.repetidores} repetidores y ${rep.resumen.balizas} balizas, con canal, desplazamiento, subtono y posición aproximada.`,
-  trail: [{ label: "Inicio", path: "" }, { label: "Repetidores" }],
+  app: true,
   wide: true,
   body: Paginas.repetidores({ rep }),
   scripts: `<script src="../assets/explorador.js" defer></script>
@@ -467,11 +466,30 @@ function clienteFrecuencias() {
   E.mount("explorador", {
     src: "../data/frecuencias.json",
     csvName: "radio-es-frecuencias-chirp.csv",
+    id: "frecuencias",
+    // Lo que se usa para decidir; el resto se activa en "Columnas".
+    defaultColumns: ["f", "n", "m", "b", "e"],
+    narrowColumns: ["f", "n", "m"],
+    lockedColumns: ["f", "n"],
     extract: function (p) { return p.items; },
     key: function (d) { return d.f + "|" + d.n; },
     label: function (d) { return d.n; },
     haystack: function (d) { return [d.n, d.c, d.b, d.z, d.m, d.e, d.notas, d.fuente, d.f].join(" "); },
     isVerified: function (d) { return d.v === 1 || d.aip; },
+    // Orden por defecto: las bandas que la gente escucha de verdad primero.
+    // Por MHz ascendente, las 36 entradas de LF/VLF y las 16 de onda media
+    // ocupaban la primera pantalla y enterraban VHF, UHF y banda aerea.
+    relevance: function (d) {
+      var order = {
+        "2 m radioafición": 0, "70 cm radioafición": 1, "Banda aérea": 2,
+        "PMR446": 3, "Marítima VHF": 4, "VHF servicios": 5, "UHF servicios": 6,
+        "23 cm radioafición": 7, "VHF alta": 8, "UHF alta": 9,
+        "VHF baja": 10, "UHF baja": 11, "HF": 12,
+        "Radiodifusión FM": 13, "Onda media": 14, "LF / VLF": 15
+      };
+      var rank = order[d.b];
+      return rank == null ? 99 : rank;
+    },
     selects: [
       { field: "c", label: "categoría: todas" },
       { field: "b", label: "banda: todas" },
@@ -480,7 +498,8 @@ function clienteFrecuencias() {
     ],
     columns: [
       { field: "f", label: "MHz", numeric: true, cellClass: "num", render: function (d) { return fmt(d.f); } },
-      { field: "n", label: "Nombre", cellClass: "wrap", render: function (d) {
+      { field: "n", label: "Nombre", cellClass: "wrap", render: function (d, view) {
+          if (!view.notes) return E.clip(d.n);
           return esc(d.n) + (d.notas ? '<div class="muted">' + esc(d.notas) + "</div>" : "");
         } },
       { field: "m", label: "Modo", render: function (d) { return esc(d.m); } },
@@ -492,7 +511,7 @@ function clienteFrecuencias() {
           if (d.v === 1) return '<span class="pill">' + esc(d.e) + "</span>";
           return '<span class="pill pill--off">sin verificar</span>';
         } },
-      { field: "fuente", label: "Fuente", cellClass: "wrap", render: function (d) { return '<span class="muted">' + esc(d.fuente) + "</span>"; } }
+      { field: "fuente", label: "Fuente", cellClass: "wrap", render: function (d) { return '<span class="muted">' + E.clip(d.fuente) + "</span>"; } }
     ],
     toChirp: function (d) {
       return { name: d.n, freq: d.f, mode: d.m, comment: (d.notas || "") + (d.z ? " [" + d.z + "]" : "") };
@@ -526,11 +545,21 @@ function clienteRepetidores() {
   E.mount("explorador", {
     src: "../data/repetidores.json",
     csvName: "radio-es-repetidores-chirp.csv",
+    id: "repetidores",
+    defaultColumns: ["f", "call", "m", "shift", "ctcss"],
+    narrowColumns: ["f", "call", "shift", "ctcss"],
+    lockedColumns: ["f", "call"],
     extract: function (p) { return p.items; },
     key: function (d) { return d.f + "|" + d.call; },
     label: function (d) { return d.call; },
     haystack: function (d) { return [d.call, d.t, d.b, d.m, d.canal, d.loc, d.titular, d.estado, d.f].join(" "); },
     isVerified: function () { return true; },
+    // 144 y 432 MHz concentran casi todo el uso real de repetidores.
+    relevance: function (d) {
+      var order = { "144 MHz": 0, "432 MHz": 1, "1200 MHz": 2, "50 MHz": 3, "28 MHz": 4, "ATV": 5 };
+      var rank = order[d.b];
+      return rank == null ? 99 : rank;
+    },
     selects: [
       { field: "b", label: "banda: todas" },
       { field: "t", label: "tipo: todos" },
@@ -550,7 +579,7 @@ function clienteRepetidores() {
       { field: "ctcss", label: "CTCSS", cellClass: "num", render: function (d) { return d.ctcss ? esc(d.ctcss) : '<span class="muted">—</span>'; } },
       { field: "canal", label: "Canal", render: function (d) { return esc(d.canal || "—"); } },
       { field: "loc", label: "Locator", render: function (d) { return '<span class="muted">' + esc(d.loc) + "</span>"; } },
-      { field: "titular", label: "Titular", cellClass: "wrap", render: function (d) { return esc(d.titular); } }
+      { field: "titular", label: "Titular", cellClass: "wrap", render: function (d) { return E.clip(d.titular); } }
     ],
     toChirp: function (d) {
       var shift = E.parseShift(d.shift);
