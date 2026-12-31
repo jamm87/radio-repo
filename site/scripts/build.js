@@ -552,7 +552,7 @@ function clienteRepetidores() {
     extract: function (p) { return p.items; },
     key: function (d) { return d.f + "|" + d.call; },
     label: function (d) { return d.call; },
-    haystack: function (d) { return [d.call, d.t, d.b, d.m, d.canal, d.loc, d.titular, d.estado, d.f].join(" "); },
+    haystack: function (d) { return [d.call, d.t, d.b, d.m, d.canal, d.loc, d.mun, d.prov, d.titular, d.estado, d.f].join(" "); },
     isVerified: function () { return true; },
     // 144 y 432 MHz concentran casi todo el uso real de repetidores.
     relevance: function (d) {
@@ -579,6 +579,8 @@ function clienteRepetidores() {
       { field: "ctcss", label: "CTCSS", cellClass: "num", render: function (d) { return d.ctcss ? esc(d.ctcss) : '<span class="muted">—</span>'; } },
       { field: "canal", label: "Canal", render: function (d) { return esc(d.canal || "—"); } },
       { field: "loc", label: "Locator", render: function (d) { return '<span class="muted">' + esc(d.loc) + "</span>"; } },
+      { field: "mun", label: "Localidad", render: function (d) { return E.clip(d.mun || "—"); } },
+      { field: "prov", label: "Provincia", render: function (d) { return esc(d.prov || "—"); } },
       { field: "titular", label: "Titular", cellClass: "wrap", render: function (d) { return E.clip(d.titular); } }
     ],
     toChirp: function (d) {
@@ -589,7 +591,8 @@ function clienteRepetidores() {
     },
     toPoint: function (d) {
       return { lat: d.lat, lng: d.lng, group: d.t,
-        popup: "<strong>" + esc(d.call) + "</strong><br/>" + fmt(d.f) + " MHz " + esc(d.shift) + "<br/>" + esc(d.m) + (d.ctcss ? " · CTCSS " + esc(d.ctcss) : "") + "<br/>" + esc(d.titular) };
+        popup: "<strong>" + esc(d.call) + "</strong><br/>" + fmt(d.f) + " MHz " + esc(d.shift) + "<br/>" + esc(d.m) + (d.ctcss ? " · CTCSS " + esc(d.ctcss) : "") +
+          (d.mun || d.prov ? "<br/>" + esc([d.mun, d.prov].filter(Boolean).join(", ")) : "") + "<br/>" + esc(d.titular) };
     },
     presets: function (name, state, render) {
       if (name === "nada") { state.selected.clear(); render(); return; }

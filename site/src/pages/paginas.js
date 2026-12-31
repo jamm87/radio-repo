@@ -296,6 +296,8 @@ export function repetidores({ rep }) {
     { field: "ctcss", label: "CTCSS" },
     { field: "canal", label: "Canal" },
     { field: "loc", label: "Locator" },
+    { field: "mun", label: "Localidad" },
+    { field: "prov", label: "Provincia" },
     { field: "titular", label: "Titular" },
   ];
 
@@ -307,7 +309,7 @@ export function repetidores({ rep }) {
 
   return explorerShell({
     id: "explorador",
-    searchPlaceholder: "buscar… (ED4, Madrid, DMR, IN80, R5)",
+    searchPlaceholder: "buscar… (ED4, Getafe, DMR, IN80, R5)",
     selects: [
       { field: "b", label: "banda: todas" },
       { field: "t", label: "tipo: todos" },
